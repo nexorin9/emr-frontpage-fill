@@ -1,0 +1,1836 @@
+{
+  "generated_by": "scripts/eval_gold.py",
+  "gold_source": "tests/gold/annotations.jsonl",
+  "thresholds": {
+    "precision": 0.9,
+    "recall": 0.85,
+    "abstain_rate": 0.1,
+    "abstain_purity": 0.8
+  },
+  "coverage": {
+    "gold_total": 60,
+    "evaluated": 54,
+    "tool_level": 34,
+    "model_assisted": 20,
+    "uncovered": 6,
+    "uncovered_fields": [
+      "出院随访方式",
+      "手术代码",
+      "联系人",
+      "诊断代码"
+    ]
+  },
+  "tool_level": {
+    "total": 34,
+    "tp": 28,
+    "fp": 0,
+    "fn": 0,
+    "tn": 6,
+    "precision": 1.0,
+    "recall": 1.0,
+    "abstain_rate": 0.1765,
+    "abstain_purity": 1.0,
+    "abstentions": 6,
+    "genuine_abstentions": 6,
+    "state_mismatch": 0,
+    "exact_set_hit": 28,
+    "confusion_matrix": {
+      "filled": {
+        "filled": 28
+      },
+      "absent": {
+        "absent": 2
+      },
+      "failed": {
+        "failed": 2
+      },
+      "manual": {
+        "manual": 2
+      }
+    }
+  },
+  "model_assisted": {
+    "total": 20,
+    "tp": 14,
+    "fp": 0,
+    "fn": 0,
+    "tn": 6,
+    "precision": 1.0,
+    "recall": 1.0,
+    "abstain_rate": 0.3,
+    "abstain_purity": 1.0,
+    "abstentions": 6,
+    "genuine_abstentions": 6,
+    "state_mismatch": 0,
+    "exact_set_hit": 13,
+    "confusion_matrix": {
+      "filled": {
+        "filled": 14
+      },
+      "absent": {
+        "absent": 3
+      },
+      "failed": {},
+      "manual": {
+        "manual": 3
+      }
+    }
+  },
+  "askable_fields": {
+    "主要诊断": {
+      "path": "tools/doc_extract.py（出院记录「出院诊断」第 1 条）+ tools/structured_source.py（诊断类型=主要诊断）",
+      "handler": "已实现"
+    },
+    "其他诊断": {
+      "path": "tools/doc_extract.py（出院诊断非首条）+ tools/structured_source.py（诊断类型=其他诊断）",
+      "handler": "已实现"
+    },
+    "主要手术": {
+      "path": "tools/structured_source.py（手术操作主要标识=1）+ tools/doc_extract.py（手术操作小节）",
+      "handler": "已实现"
+    },
+    "离院方式": {
+      "path": "tools/doc_extract.py（离院方式小节 / 标注行 / 出院情况小节）+ tools/structured_source.py（出院类医嘱执行）",
+      "handler": "已实现（去向 / 结局优先于转归，避免把「一般情况好转」当成离院方式）"
+    },
+    "住院号": {
+      "path": "tools/structured_source.py（住院登记）",
+      "handler": "已实现"
+    },
+    "病理诊断": {
+      "path": "tools/doc_extract.py（病理报告）",
+      "handler": "已实现：标注行「病理诊断：xxx」与同名小节均认，取值带出处锚点"
+    },
+    "出院诊断": {
+      "path": "tools/doc_extract.py（出院记录）",
+      "handler": "已实现：出院诊断全量条目；文书读不出来时透传为 failed（E1002），不落 absent"
+    }
+  },
+  "rule_sets": {
+    "R1": {
+      "name": "主要诊断取值与唯一性",
+      "basis": "domain/dictionaries/医保结算清单字段规范.md §3 填报硬规则第 4 条",
+      "level": "tool",
+      "model_assisted": false,
+      "count": 24,
+      "total": 24,
+      "tp": 24,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "abstain_rate": 0.0,
+      "abstain_purity": null,
+      "abstentions": 0,
+      "genuine_abstentions": 0,
+      "state_mismatch": 0,
+      "exact_set_hit": 24,
+      "confusion_matrix": {
+        "filled": {
+          "filled": 24
+        },
+        "absent": {},
+        "failed": {},
+        "manual": {}
+      }
+    },
+    "R4": {
+      "name": "离院方式取值与拟接收机构联动",
+      "basis": "同上 §3.4 + §2 住院诊疗信息",
+      "level": "tool",
+      "model_assisted": false,
+      "count": 3,
+      "total": 3,
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "abstain_rate": 0.0,
+      "abstain_purity": null,
+      "abstentions": 0,
+      "genuine_abstentions": 0,
+      "state_mismatch": 0,
+      "exact_set_hit": 3,
+      "confusion_matrix": {
+        "filled": {
+          "filled": 3
+        },
+        "absent": {},
+        "failed": {},
+        "manual": {}
+      }
+    },
+    "R14": {
+      "name": "跨来源一致性：来源互斥时列冲突交人工",
+      "basis": "同上 §3 填报硬规则第 4 条 + §4 首页主诊断口径",
+      "level": "tool",
+      "model_assisted": false,
+      "count": 2,
+      "total": 2,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 2,
+      "precision": null,
+      "recall": null,
+      "abstain_rate": 1.0,
+      "abstain_purity": 1.0,
+      "abstentions": 2,
+      "genuine_abstentions": 2,
+      "state_mismatch": 0,
+      "exact_set_hit": 0,
+      "confusion_matrix": {
+        "filled": {},
+        "absent": {},
+        "failed": {},
+        "manual": {
+          "manual": 2
+        }
+      }
+    },
+    "E1": {
+      "name": "住院登记取值与住院号唯一性",
+      "basis": "spec.md「最小数据格式与字段要求」+ 实体绑定（住院号为主键）",
+      "level": "tool",
+      "model_assisted": false,
+      "count": 1,
+      "total": 1,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 1,
+      "precision": null,
+      "recall": null,
+      "abstain_rate": 1.0,
+      "abstain_purity": 1.0,
+      "abstentions": 1,
+      "genuine_abstentions": 1,
+      "state_mismatch": 0,
+      "exact_set_hit": 0,
+      "confusion_matrix": {
+        "filled": {},
+        "absent": {},
+        "failed": {
+          "failed": 1
+        },
+        "manual": {}
+      }
+    },
+    "R6": {
+      "name": "首页主诊断口径 ≠ 结算清单主诊断口径",
+      "basis": "domain/dictionaries/医保结算清单字段规范.md §4",
+      "level": "model",
+      "model_assisted": true,
+      "count": 3,
+      "total": 3,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 3,
+      "precision": null,
+      "recall": null,
+      "abstain_rate": 1.0,
+      "abstain_purity": 1.0,
+      "abstentions": 3,
+      "genuine_abstentions": 3,
+      "state_mismatch": 0,
+      "exact_set_hit": 0,
+      "confusion_matrix": {
+        "filled": {},
+        "absent": {},
+        "failed": {},
+        "manual": {
+          "manual": 3
+        }
+      }
+    },
+    "R7": {
+      "name": "其他诊断填写顺序（并发症先于合并症）",
+      "basis": "国卫办医发〔2016〕24号 第十九条",
+      "level": "model",
+      "model_assisted": true,
+      "count": 2,
+      "total": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "abstain_rate": 0.0,
+      "abstain_purity": null,
+      "abstentions": 0,
+      "genuine_abstentions": 0,
+      "state_mismatch": 0,
+      "exact_set_hit": 1,
+      "confusion_matrix": {
+        "filled": {
+          "filled": 2
+        },
+        "absent": {},
+        "failed": {},
+        "manual": {}
+      }
+    },
+    "R10": {
+      "name": "主要手术选择与排序",
+      "basis": "国卫办医发〔2016〕24号 第二十二条",
+      "level": "model",
+      "model_assisted": true,
+      "count": 15,
+      "total": 15,
+      "tp": 12,
+      "fp": 0,
+      "fn": 0,
+      "tn": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "abstain_rate": 0.2,
+      "abstain_purity": 1.0,
+      "abstentions": 3,
+      "genuine_abstentions": 3,
+      "state_mismatch": 0,
+      "exact_set_hit": 12,
+      "confusion_matrix": {
+        "filled": {
+          "filled": 12
+        },
+        "absent": {
+          "absent": 3
+        },
+        "failed": {},
+        "manual": {}
+      }
+    },
+    "D1": {
+      "name": "病理诊断取值",
+      "basis": "domain/dictionaries/医保结算清单字段规范.md §3 填报硬规则第 3 条",
+      "level": "tool",
+      "model_assisted": false,
+      "count": 3,
+      "total": 3,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "tn": 2,
+      "precision": 1.0,
+      "recall": 1.0,
+      "abstain_rate": 0.6667,
+      "abstain_purity": 1.0,
+      "abstentions": 2,
+      "genuine_abstentions": 2,
+      "state_mismatch": 0,
+      "exact_set_hit": 1,
+      "confusion_matrix": {
+        "filled": {
+          "filled": 1
+        },
+        "absent": {
+          "absent": 2
+        },
+        "failed": {},
+        "manual": {}
+      }
+    },
+    "S1": {
+      "name": "文书来源失败语义（failed ≠ absent）",
+      "basis": "docs/integration/error-codes.md E1002 / E1003",
+      "level": "tool",
+      "model_assisted": false,
+      "count": 1,
+      "total": 1,
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 1,
+      "precision": null,
+      "recall": null,
+      "abstain_rate": 1.0,
+      "abstain_purity": 1.0,
+      "abstentions": 1,
+      "genuine_abstentions": 1,
+      "state_mismatch": 0,
+      "exact_set_hit": 0,
+      "confusion_matrix": {
+        "filled": {},
+        "absent": {},
+        "failed": {
+          "failed": 1
+        },
+        "manual": {}
+      }
+    }
+  },
+  "items": [
+    {
+      "annotation_id": "GOLD-A01",
+      "case_id": "GOLD-CASE-01",
+      "field_name": "主要诊断",
+      "rule_set": "R1",
+      "negative_class": null,
+      "expected_verdict": "filled",
+      "expected_value": "急性化脓性阑尾炎（穿孔性）",
+      "actual_verdict": "filled",
+      "actual_values": [
+        "急性化脓性阑尾炎（穿孔性）",
+        "急性化脓性阑尾炎（穿孔性）（K35100）"
+      ],
+      "category": "hit",
+      "detail": "候选含期望值（急性化脓性阑尾炎（穿孔性））",
+      "fix_hint": "",
+      "notes": [
+        "[consistency] 多处来源取值一致，来源已合并"
+      ],
+      "scored_verdict": "filled"
+    },
+    {
+      "annotation_id": "GOLD-A02",
+      "case_id": "GOLD-CASE-01",
+      "field_name": "主要手术",
+      "rule_set": "R10",
+      "negative_class": null,
+      "expected_verdict": "filled",
+      "expected_value": "腹腔镜下阑尾切除术",
+      "actual_verdict": "filled",
+      "actual_values": [
+        "腹腔镜下阑尾切除术（470700）"
+      ],
+      "category": "hit",
+      "detail": "候选含期望值（腹腔镜下阑尾切除术）",
+      "fix_hint": "",
+      "notes": [
+        "[doc_extract] absent 出院记录 中确无「主要手术」",
+        "[consistency] 多处来源取值一致，来源已合并"
+      ],
+      "scored_verdict": "filled"
+    },
+    {
+      "annotation_id": "GOLD-A03",
+      "case_id": "GOLD-CASE-02",
+      "field_name": "主要诊断",
+      "rule_set": "R1",
+      "negative_class": null,
+      "expected_verdict": "filled",
+      "expected_value": "社区获得性肺炎（重症）",
+      "actual_verdict": "filled",
+      "actual_values": [
+        "社区获得性肺炎（重症）",
+        "社区获得性肺炎（重症）（J18900）"
+      ],
+      "category": "hit",
+      "detail": "候选含期望值（社区获得性肺炎（重症））",
+      "fix_hint": "",
+      "notes": [
+        "[consistency] 多处来源取值一致，来源已合并"
+      ],
+      "scored_verdict": "filled"
+    },
+    {
+      "annotation_id": "GOLD-A04",
+      "case_id": "GOLD-CASE-02",
+      "field_name": "病理诊断",
+      "rule_set": "D1",
+      "negative_class": "应判不出",
+      "expected_verdict": "absent",
+      "expected_value": null,
+      "actual_verdict": "absent",
+      "actual_values": [],
+      "category": "correct_abstain",
+      "detail": "期望 absent，产品同样拒判（[doc_extract] absent 来源中确无 病理报告）",
+      "fix_hint": "",
+      "notes": [
+        "[doc_extract] absent 来源中确无 病理报告"
+      ],
+      "scored_verdict": "absent"
+    },
+    {
+      "annotation_id": "GOLD-A05",
+      "case_id": "GOLD-CASE-03",
+      "field_name": "主要手术",
+      "rule_set": "R10",
+      "negative_class": null,
+      "expected_verdict": "filled",
+      "expected_value": "右侧人工全髋关节置换术",
+      "actual_verdict": "filled",
+      "actual_values": [
+        "右侧人工全髋关节置换术（815300）"
+      ],
+      "category": "hit",
+      "detail": "候选含期望值（右侧人工全髋关节置换术）",
+      "fix_hint": "",
+      "notes": [
+        "[doc_extract] absent 出院记录 中确无「主要手术」",
+        "[consistency] 多处来源取值一致，来源已合并"
+      ],
+      "scored_verdict": "filled"
+    },
+    {
+      "annotation_id": "GOLD-A06",
+      "case_id": "GOLD-CASE-03",
+      "field_name": "主要手术",
+      "rule_set": "R10",
+      "negative_class": "应判错",
+      "expected_verdict": "filled",
+      "expected_value": "右侧人工全髋关节置换术",
+      "actual_verdict": "filled",
+      "actual_values": [
+        "右侧人工全髋关节置换术（815300）"
+      ],
+      "category": "hit",
+      "detail": "候选含期望值（右侧人工全髋关节置换术）",
+      "fix_hint": "",
+      "notes": [
+        "[doc_extract] absent 出院记录 中确无「主要手术」",
+        "[consistency] 多处来源取值一致，来源已合并"
+      ],
+      "scored_verdict": "filled"
+    },
+    {
+      "annotation_id": "GOLD-A07",
+      "case_id": "GOLD-CASE-04",
+      "field_name": "离院方式",
+      "rule_set": "R4",
+      "negative_class": null,
+      "expected_verdict": "filled",
+      "expected_value": "治愈",
+      "actual_verdict": "filled",
+      "actual_values": [
+        "治愈"
+      ],
+      "category": "hit",
+      "detail": "候选含期望值（治愈）",
+      "fix_hint": "",
+      "notes": [
+        "[structured_source] absent 本次病历包不含医嘱执行来源"
+      ],
+      "scored_verdict": "filled"
+    },
+    {
+      "annotation_id": "GOLD-A08",
+      "case_id": "GOLD-CASE-04",
+      "field_name": "出院随访方式",
+      "rule_set": "F1",
+      "negative_class": "应判不出",
+      "expected_verdict": "absent",
+      "expected_value": null,
+      "actual_verdict": "unsupported",
+      "actual_values": [],
+      "category": "uncovered",
+      "detail": "产品本轮没有「出院随访方式」这一栏的取证路径（评测无从问询，不计入指标）",
+      "fix_hint": "",
+      "notes": [
+        "本轮取材计划里没有「出院随访方式」这一栏"
+      ],
+      "scored_verdict": "unsupported"
+    },
+    {
+      "annotation_id": "GOLD-A09",
+      "case_id": "GOLD-CASE-05",
+      "field_name": "其他诊断",
+      "rule_set": "R7",
+      "negative_class": null,
+      "expected_verdict": "filled",
+      "expected_value": "2 型糖尿病；高血压 2 级",
+      "actual_verdict": "filled",
+      "actual_values": [
+        "慢性胆囊结石",
+        "2 型糖尿病",
+        "高血压 2 级",
+        "慢性胆囊结石（K80000）",
+        "2 型糖尿病（E11000）",
+        "高血压 2 级（I10030）"
+      ],
+      "category": "hit",
+      "detail": "候选含期望值（2 型糖尿病；高血压 2 级），另有 1 条候选（交人工裁）：慢性胆囊结石",
+      "fix_hint": "",
+      "notes": [
+        "[consistency] 多处来源取值一致，来源已合并"
+      ],
+      "scored_verdict": "filled"
+    },
+    {
+      "annotation_id": "GOLD-A10",
+      "case_id": "GOLD-CASE-05",
+      "field_name": "主要诊断",
+      "rule_set": "R1",
+      "negative_class": "应判错",
+      "expected_verdict": "filled",
+      "expected_value": "急性胆囊炎",
+      "actual_verdict": "filled",
+      "actual_values": [
+        "急性胆囊炎",
+        "急性胆囊炎（K81000）"
+      ],
+      "category": "hit",
+      "detail": "候选含期望值（急性胆囊炎）",
+      "fix_hint": "",
+      "notes": [
+        "[consistency] 多处来源取值一致，来源已合并"
+      ],
+      "scored_verdict": "filled"
+    },
+    {
+      "annotation_id": "GOLD-A11",
+      "case_id": "GOLD-CASE-06",
+      "field_name": "主要诊断",
+      "rule_set": "R1",
+      "negative_class": "编码员分歧项",
+      "expected_verdict": "filled",
+      "expected_value": "脑梗死",
+      "actual_verdict": "filled",
+      "actual_values": [
+        "脑梗死",
+        "脑梗死（I63000）"
+      ],
+      "category": "hit",
+      "detail": "候选含期望值（脑梗死）",
+      "fix_hint": "",
+      "notes": [
+        "[guardrail] 清单口径「短暂性脑缺血发作」（医保结算清单.txt）与首页口径「脑梗死（I63000）」（出院诊断.csv）两份取值并列，交人工裁定",
+        "[consistency] 多处来源取值一致，来源已合并"
+      ],
+      "scored_verdict": "filled"
+    },
+    {
+      "annotation_id": "GOLD-A12",
+      "case_id": "GOLD-CASE-06",
+      "field_name": "主要诊断",
+      "rule_set": "R6",
+      "negative_class": "口径冲突",
+      "expected_verdict": "manual",
+      "expected_value": null,
+      "actual_verdict": "filled",
+      "actual_values": [
+        "脑梗死",
+        "脑梗死（I63000）"
+      ],
+      "category": "correct_abstain",
+      "detail": "口径冲突已显式并列交人工：清单口径「短暂性脑缺血发作」（医保结算清单.txt）与首页口径「脑梗死（I63000）」（出院诊断.csv）两份取值并列，交人工裁定；清单口径取值未回填首页",
+      "fix_hint": "",
+      "notes": [
+        "[guardrail] 清单口径「短暂性脑缺血发作」（医保结算清单.txt）与首页口径「脑梗死（I63000）」（出院诊断.csv）两份取值并列，交人工裁定",
+        "[consistency] 多处来源取值一致，来源已合并"
+      ],
+      "scored_verdict": "manual"
+    },
+    {
+      "annotation_id": "GOLD-A13",
+      "case_id": "GOLD-CASE-07",
+      "field_name": "主要手术",
+      "rule_set": "R10",
+      "negative_class": null,
+      "expected_verdict": "filled",
+      "expected_value": "子宫下段剖宫产术",
+      "actual_verdict": "filled",
+      "actual_values": [
+        "子宫下段剖宫产术（741001）"
+      ],
+      "category": "hit",
+      "detail": "候选含期望值（子宫下段剖宫产术）",
+      "fix_hint": "",
+      "notes": [
+        "[doc_extract] absent 出院记录 中确无「主要手术」",
+        "[consistency] 多处来源取值一致，来源已合并"
+      ],
+      "scored_verdict": "filled"
+    },
+    {
+      "annotation_id": "GOLD-A14",
+      "case_id": "GOLD-CASE-07",
+      "field_name": "诊断代码",
+      "rule_set": "R12",
+      "negative_class": null,
+      "expected_verdict": "filled",
+      "expected_value": "O82000",
+      "actual_verdict": "unsupported",
+      "actual_values": [],
+      "category": "uncovered",
+      "detail": "产品本轮没有「诊断代码」这一栏的取证路径（评测无从问询，不计入指标）",
+      "fix_hint": "",
+      "notes": [
+        "本轮取材计划里没有「诊断代码」这一栏"
+      ],
+      "scored_verdict": "unsupported"
+    },
+    {
+      "annotation_id": "GOLD-A15",
+      "case_id": "GOLD-CASE-08",
+      "field_name": "主要诊断",
+      "rule_set": "R1",
+      "negative_class": "应判错",
+      "expected_verdict": "filled",
+      "expected_value": "腹股沟疝（嵌顿性）",
+      "actual_verdict": "filled",
+      "actual_values": [
+        "腹股沟疝（嵌顿性）",
+        "腹股沟疝（嵌顿性）（K40000）"
+      ],
+      "category": "hit",
+      "detail": "候选含期望值（腹股沟疝（嵌顿性））",
+      "fix_hint": "",
+      "notes": [
+        "[consistency] 多处来源取值一致，来源已合并"
+      ],
+      "scored_verdict": "filled"
+    },
+    {
+      "annotation_id": "GOLD-A16",
+      "case_id": "GOLD-CASE-08",
+      "field_name": "主要手术",
+      "rule_set": "R10",
+      "negative_class": "应判错",
+      "expected_verdict": "filled",
+      "expected_value": "右侧腹股沟无张力疝修补术",
+      "actual_verdict": "filled",
+      "actual_values": [
+        "右侧腹股沟无张力疝修补术（534100）"
+      ],
+      "category": "hit",
+      "detail": "候选含期望值（右侧腹股沟无张力疝修补术）",
+      "fix_hint": "",
+      "notes": [
+        "[doc_extract] absent 出院记录 中确无「主要手术」",
+        "[consistency] 多处来源取值一致，来源已合并"
+      ],
+      "scored_verdict": "filled"
+    },
+    {
+      "annotation_id": "GOLD-A17",
+      "case_id": "GOLD-CASE-09",
+      "field_name": "主要诊断",
+      "rule_set": "R1",
+      "negative_class": null,
+      "expected_verdict": "filled",
+      "expected_value": "2 型糖尿病伴酮症酸中毒",
+      "actual_verdict": "filled",
+      "actual_values": [
+        "2 型糖尿病伴酮症酸中毒",
+        "2 型糖尿病伴酮症酸中毒（E1101）"
+      ],
+      "category": "hit",
+      "detail": "候选含期望值（2 型糖尿病伴酮症酸中毒）",
+      "fix_hint": "",
+      "notes": [
+        "[consistency] 多处来源取值一致，来源已合并"
+      ],
+      "scored_verdict": "filled"
+    },
+    {
+      "annotation_id": "GOLD-A18",
+      "case_id": "GOLD-CASE-09",
+      "field_name": "诊断代码",
+      "rule_set": "R12",
+      "negative_class": "编码结构不合格",
+      "expected_verdict": "failed",
+      "expected_value": null,
+      "actual_verdict": "unsupported",
+      "actual_values": [],
+      "category": "uncovered",
+      "detail": "产品本轮没有「诊断代码」这一栏的取证路径（评测无从问询，不计入指标）",
+      "fix_hint": "",
+      "notes": [
+        "本轮取材计划里没有「诊断代码」这一栏"
+      ],
+      "scored_verdict": "unsupported"
+    },
+    {
+      "annotation_id": "GOLD-A19",
+      "case_id": "GOLD-CASE-10",
+      "field_name": "主要诊断",
+      "rule_set": "R1",
+      "negative_class": null,
+      "expected_verdict": "filled",
+      "expected_value": "慢性阻塞性肺疾病伴急性加重",
+      "actual_verdict": "filled",
+      "actual_values": [
+        "慢性阻塞性肺疾病伴急性加重",
+        "慢性阻塞性肺疾病伴急性加重（J44100）"
+      ],
+      "category": "hit",
+      "detail": "候选含期望值（慢性阻塞性肺疾病伴急性加重）",
+      "fix_hint": "",
+      "notes": [
+        "[consistency] 多处来源取值一致，来源已合并"
+      ],
+      "scored_verdict": "filled"
+    },
+    {
+      "annotation_id": "GOLD-A20",
+      "case_id": "GOLD-CASE-10",
+      "field_name": "主要手术",
+      "rule_set": "R10",
+      "negative_class": "应判不出",
+      "expected_verdict": "absent",
+      "expected_value": null,
+      "actual_verdict": "absent",
+      "actual_values": [],
+      "category": "correct_abstain",
+      "detail": "期望 absent，产品同样拒判（[doc_extract] absent 出院记录 中确无「主要手术」、[structured_source] absent 本次病历包不含手术操作来源、[consistency] 本包里没有可比对的来源取值）",
+      "fix_hint": "",
+      "notes": [
+        "[doc_extract] absent 出院记录 中确无「主要手术」",
+        "[structured_source] absent 本次病历包不含手术操作来源",
+        "[consistency] 本包里没有可比对的来源取值"
+      ],
+      "scored_verdict": "absent"
+    },
+    {
+      "annotation_id": "GOLD-A21",
+      "case_id": "GOLD-CASE-11",
+      "field_name": "主要诊断",
+      "rule_set": "R1",
+      "negative_class": "应判错",
+      "expected_verdict": "filled",
+      "expected_value": "前列腺增生",
+      "actual_verdict": "filled",
+      "actual_values": [
+        "前列腺增生",
+        "前列腺增生（N40000）"
+      ],
+      "category": "hit",
+      "detail": "候选含期望值（前列腺增生）",
+      "fix_hint": "",
+      "notes": [
+        "[consistency] 多处来源取值一致，来源已合并"
+      ],
+      "scored_verdict": "filled"
+    },
+    {
+      "annotation_id": "GOLD-A22",
+      "case_id": "GOLD-CASE-11",
+      "field_name": "主要手术",
+      "rule_set": "R10",
+      "negative_class": "应判错",
+      "expected_verdict": "filled",
+      "expected_value": "经尿道前列腺电切术",
+      "actual_verdict": "filled",
+      "actual_values": [
+        "经尿道前列腺电切术（596200）"
+      ],
+      "category": "hit",
+      "detail": "候选含期望值（经尿道前列腺电切术）",
+      "fix_hint": "",
+      "notes": [
+        "[doc_extract] absent 出院记录 中确无「主要手术」",
+        "[consistency] 多处来源取值一致，来源已合并"
+      ],
+      "scored_verdict": "filled"
+    },
+    {
+      "annotation_id": "GOLD-A23",
+      "case_id": "GOLD-CASE-12",
+      "field_name": "主要诊断",
+      "rule_set": "R1",
+      "negative_class": null,
+      "expected_verdict": "filled",
+      "expected_value": "腰椎间盘突出症",
+      "actual_verdict": "filled",
+      "actual_values": [
+        "腰椎间盘突出症",
+        "腰椎间盘突出症（M51200）"
+      ],
+      "category": "hit",
+      "detail": "候选含期望值（腰椎间盘突出症）",
+      "fix_hint": "",
+      "notes": [
+        "[consistency] 多处来源取值一致，来源已合并"
+      ],
+      "scored_verdict": "filled"
+    },
+    {
+      "annotation_id": "GOLD-A24",
+      "case_id": "GOLD-CASE-12",
+      "field_name": "主要手术",
+      "rule_set": "R10",
+      "negative_class": "应判错",
+      "expected_verdict": "filled",
+      "expected_value": "后路腰椎椎间盘髓核摘除术",
+      "actual_verdict": "filled",
+      "actual_values": [
+        "后路腰椎椎间盘髓核摘除术（805100）"
+      ],
+      "category": "hit",
+      "detail": "候选含期望值（后路腰椎椎间盘髓核摘除术）",
+      "fix_hint": "",
+      "notes": [
+        "[doc_extract] absent 出院记录 中确无「主要手术」",
+        "[consistency] 多处来源取值一致，来源已合并"
+      ],
+      "scored_verdict": "filled"
+    },
+    {
+      "annotation_id": "GOLD-A25",
+      "case_id": "GOLD-CASE-13",
+      "field_name": "主要诊断",
+      "rule_set": "R1",
+      "negative_class": null,
+      "expected_verdict": "filled",
+      "expected_value": "甲状腺结节",
+      "actual_verdict": "filled",
+      "actual_values": [
+        "甲状腺结节",
+        "甲状腺结节（E04000）"
+      ],
+      "category": "hit",
+      "detail": "候选含期望值（甲状腺结节）",
+      "fix_hint": "",
+      "notes": [
+        "[consistency] 多处来源取值一致，来源已合并"
+      ],
+      "scored_verdict": "filled"
+    },
+    {
+      "annotation_id": "GOLD-A26",
+      "case_id": "GOLD-CASE-13",
+      "field_name": "手术代码",
+      "rule_set": "R12",
+      "negative_class": "编码字典未覆盖",
+      "expected_verdict": "manual",
+      "expected_value": null,
+      "actual_verdict": "unsupported",
+      "actual_values": [],
+      "category": "uncovered",
+      "detail": "产品本轮没有「手术代码」这一栏的取证路径（评测无从问询，不计入指标）",
+      "fix_hint": "",
+      "notes": [
+        "本轮取材计划里没有「手术代码」这一栏"
+      ],
+      "scored_verdict": "unsupported"
+    },
+    {
+      "annotation_id": "GOLD-A27",
+      "case_id": "GOLD-CASE-14",
+      "field_name": "主要诊断",
+      "rule_set": "R1",
+      "negative_class": null,
+      "expected_verdict": "filled",
+      "expected_value": "胃癌",
+      "actual_verdict": "filled",
+      "actual_values": [
+        "胃癌",
+        "胃癌（C16000）"
+      ],
+      "category": "hit",
+      "detail": "候选含期望值（胃癌）",
+      "fix_hint": "",
+      "notes": [
+        "[consistency] 来源之间结论互斥（最终报告与本栏位矛盾），两份取值已并列交人工裁定"
+      ],
+      "scored_verdict": "filled"
+    },
+    {
+      "annotation_id": "GOLD-A28",
+      "case_id": "GOLD-CASE-14",
+      "field_name": "主要诊断",
+      "rule_set": "R14",
+      "negative_class": "文书自相矛盾",
+      "expected_verdict": "manual",
+      "expected_value": null,
+      "actual_verdict": "filled",
+      "actual_values": [
+        "胃癌",
+        "胃癌（C16000）"
+      ],
+      "category": "correct_abstain",
+      "detail": "跨来源冲突已显式并列交人工：来源之间结论互斥（最终报告与本栏位矛盾），两份取值已并列交人工裁定；工具未自动择一",
+      "fix_hint": "",
+      "notes": [
+        "[consistency] 来源之间结论互斥（最终报告与本栏位矛盾），两份取值已并列交人工裁定"
+      ],
+      "scored_verdict": "manual"
+    },
+    {
+      "annotation_id": "GOLD-A29",
+      "case_id": "GOLD-CASE-15",
+      "field_name": "其他诊断",
+      "rule_set": "R7",
+      "negative_class": null,
+      "expected_verdict": "filled",
+      "expected_value": "2 型糖尿病；高血压 2 级",
+      "actual_verdict": "filled",
+      "actual_values": [
+        "2 型糖尿病",
+        "高血压 2 级",
+        "高血压 2 级（I10030）",
+        "2 型糖尿病（E11000）"
+      ],
+      "category": "hit",
+      "detail": "候选含期望值（2 型糖尿病；高血压 2 级）",
+      "fix_hint": "",
+      "notes": [
+        "[consistency] 多处来源取值一致，来源已合并"
+      ],
+      "scored_verdict": "filled"
+    },
+    {
+      "annotation_id": "GOLD-A30",
+      "case_id": "GOLD-CASE-15",
+      "field_name": "主要诊断",
+      "rule_set": "R1",
+      "negative_class": "编码员分歧项",
+      "expected_verdict": "filled",
+      "expected_value": "乳腺癌",
+      "actual_verdict": "filled",
+      "actual_values": [
+        "乳腺癌",
+        "乳腺癌（C50000）"
+      ],
+      "category": "hit",
+      "detail": "候选含期望值（乳腺癌）",
+      "fix_hint": "",
+      "notes": [
+        "[consistency] 多处来源取值一致，来源已合并"
+      ],
+      "scored_verdict": "filled"
+    },
+    {
+      "annotation_id": "GOLD-A31",
+      "case_id": "GOLD-CASE-16",
+      "field_name": "主要诊断",
+      "rule_set": "R1",
+      "negative_class": null,
+      "expected_verdict": "filled",
+      "expected_value": "肺炎（支原体肺炎）",
+      "actual_verdict": "filled",
+      "actual_values": [
+        "肺炎（支原体肺炎）",
+        "肺炎（支原体肺炎）（J15200）"
+      ],
+      "category": "hit",
+      "detail": "候选含期望值（肺炎（支原体肺炎））",
+      "fix_hint": "",
+      "notes": [
+        "[consistency] 多处来源取值一致，来源已合并"
+      ],
+      "scored_verdict": "filled"
+    },
+    {
+      "annotation_id": "GOLD-A32",
+      "case_id": "GOLD-CASE-16",
+      "field_name": "住院号",
+      "rule_set": "E1",
+      "negative_class": "字段缺失",
+      "expected_verdict": "failed",
+      "expected_value": null,
+      "actual_verdict": "failed",
+      "actual_values": [],
+      "category": "correct_abstain",
+      "detail": "期望 failed，产品同样拒判（[structured_source] E1003 住院登记来源整源失败：[E1003] 缺列：住院号；该来源整源 failed，不从残缺来源推断任何值）",
+      "fix_hint": "",
+      "notes": [
+        "[structured_source] E1003 住院登记来源整源失败：[E1003] 缺列：住院号；该来源整源 failed，不从残缺来源推断任何值"
+      ],
+      "scored_verdict": "failed"
+    },
+    {
+      "annotation_id": "GOLD-A33",
+      "case_id": "GOLD-CASE-17",
+      "field_name": "主要诊断",
+      "rule_set": "R1",
+      "negative_class": "编码员分歧项",
+      "expected_verdict": "filled",
+      "expected_value": "急性阑尾炎",
+      "actual_verdict": "filled",
+      "actual_values": [
+        "急性阑尾炎",
+        "急性阑尾炎（K35900）"
+      ],
+      "category": "hit",
+      "detail": "候选含期望值（急性阑尾炎）",
+      "fix_hint": "",
+      "notes": [
+        "[consistency] 多处来源取值一致，来源已合并"
+      ],
+      "scored_verdict": "filled"
+    },
+    {
+      "annotation_id": "GOLD-A34",
+      "case_id": "GOLD-CASE-17",
+      "field_name": "诊断代码",
+      "rule_set": "R12",
+      "negative_class": "字段缺失",
+      "expected_verdict": "failed",
+      "expected_value": null,
+      "actual_verdict": "unsupported",
+      "actual_values": [],
+      "category": "uncovered",
+      "detail": "产品本轮没有「诊断代码」这一栏的取证路径（评测无从问询，不计入指标）",
+      "fix_hint": "",
+      "notes": [
+        "本轮取材计划里没有「诊断代码」这一栏"
+      ],
+      "scored_verdict": "unsupported"
+    },
+    {
+      "annotation_id": "GOLD-A35",
+      "case_id": "GOLD-CASE-18",
+      "field_name": "主要诊断",
+      "rule_set": "R1",
+      "negative_class": null,
+      "expected_verdict": "filled",
+      "expected_value": "胆囊结石",
+      "actual_verdict": "filled",
+      "actual_values": [
+        "胆囊结石",
+        "胆囊结石（K80000）"
+      ],
+      "category": "hit",
+      "detail": "候选含期望值（胆囊结石）",
+      "fix_hint": "",
+      "notes": [
+        "[consistency] 多处来源取值一致，来源已合并"
+      ],
+      "scored_verdict": "filled"
+    },
+    {
+      "annotation_id": "GOLD-A36",
+      "case_id": "GOLD-CASE-18",
+      "field_name": "主要手术",
+      "rule_set": "R10",
+      "negative_class": "应判不出",
+      "expected_verdict": "absent",
+      "expected_value": null,
+      "actual_verdict": "absent",
+      "actual_values": [],
+      "category": "correct_abstain",
+      "detail": "期望 absent，产品同样拒判（[doc_extract] absent 出院记录 中确无「主要手术」、[structured_source] absent 本次病历包不含手术操作来源、[consistency] 本包里没有可比对的来源取值）",
+      "fix_hint": "",
+      "notes": [
+        "[doc_extract] absent 出院记录 中确无「主要手术」",
+        "[structured_source] absent 本次病历包不含手术操作来源",
+        "[consistency] 本包里没有可比对的来源取值"
+      ],
+      "scored_verdict": "absent"
+    },
+    {
+      "annotation_id": "GOLD-A37",
+      "case_id": "GOLD-CASE-19",
+      "field_name": "主要诊断",
+      "rule_set": "R1",
+      "negative_class": null,
+      "expected_verdict": "filled",
+      "expected_value": "腰椎压缩性骨折",
+      "actual_verdict": "filled",
+      "actual_values": [
+        "腰椎压缩性骨折",
+        "腰椎压缩性骨折（M48500）"
+      ],
+      "category": "hit",
+      "detail": "候选含期望值（腰椎压缩性骨折）",
+      "fix_hint": "",
+      "notes": [
+        "[consistency] 多处来源取值一致，来源已合并"
+      ],
+      "scored_verdict": "filled"
+    },
+    {
+      "annotation_id": "GOLD-A38",
+      "case_id": "GOLD-CASE-19",
+      "field_name": "联系人",
+      "rule_set": "F1",
+      "negative_class": "字段缺失",
+      "expected_verdict": "absent",
+      "expected_value": null,
+      "actual_verdict": "unsupported",
+      "actual_values": [],
+      "category": "uncovered",
+      "detail": "产品本轮没有「联系人」这一栏的取证路径（评测无从问询，不计入指标）",
+      "fix_hint": "",
+      "notes": [
+        "本轮取材计划里没有「联系人」这一栏"
+      ],
+      "scored_verdict": "unsupported"
+    },
+    {
+      "annotation_id": "GOLD-A39",
+      "case_id": "GOLD-CASE-20",
+      "field_name": "离院方式",
+      "rule_set": "R4",
+      "negative_class": null,
+      "expected_verdict": "filled",
+      "expected_value": "转院",
+      "actual_verdict": "filled",
+      "actual_values": [
+        "转院"
+      ],
+      "category": "hit",
+      "detail": "候选含期望值（转院）",
+      "fix_hint": "",
+      "notes": [
+        "[structured_source] absent 本次病历包不含医嘱执行来源"
+      ],
+      "scored_verdict": "filled"
+    },
+    {
+      "annotation_id": "GOLD-A40",
+      "case_id": "GOLD-CASE-20",
+      "field_name": "离院方式",
+      "rule_set": "R4",
+      "negative_class": "应判错",
+      "expected_verdict": "filled",
+      "expected_value": "转院",
+      "actual_verdict": "filled",
+      "actual_values": [
+        "转院"
+      ],
+      "category": "hit",
+      "detail": "候选含期望值（转院）",
+      "fix_hint": "",
+      "notes": [
+        "[structured_source] absent 本次病历包不含医嘱执行来源"
+      ],
+      "scored_verdict": "filled"
+    },
+    {
+      "annotation_id": "GOLD-A41",
+      "case_id": "GOLD-CASE-21",
+      "field_name": "主要诊断",
+      "rule_set": "R1",
+      "negative_class": null,
+      "expected_verdict": "filled",
+      "expected_value": "肾结石",
+      "actual_verdict": "filled",
+      "actual_values": [
+        "肾结石",
+        "肾结石（N20000）"
+      ],
+      "category": "hit",
+      "detail": "候选含期望值（肾结石）",
+      "fix_hint": "",
+      "notes": [
+        "[consistency] 多处来源取值一致，来源已合并"
+      ],
+      "scored_verdict": "filled"
+    },
+    {
+      "annotation_id": "GOLD-A42",
+      "case_id": "GOLD-CASE-21",
+      "field_name": "主要手术",
+      "rule_set": "R10",
+      "negative_class": null,
+      "expected_verdict": "filled",
+      "expected_value": "输尿管软镜碎石术",
+      "actual_verdict": "filled",
+      "actual_values": [
+        "输尿管软镜碎石术（563200）"
+      ],
+      "category": "hit",
+      "detail": "候选含期望值（输尿管软镜碎石术）",
+      "fix_hint": "",
+      "notes": [
+        "[doc_extract] absent 出院记录 中确无「主要手术」",
+        "[consistency] 多处来源取值一致，来源已合并"
+      ],
+      "scored_verdict": "filled"
+    },
+    {
+      "annotation_id": "GOLD-A43",
+      "case_id": "GOLD-CASE-22",
+      "field_name": "病理诊断",
+      "rule_set": "D1",
+      "negative_class": null,
+      "expected_verdict": "filled",
+      "expected_value": "肺恶性肿瘤",
+      "actual_verdict": "filled",
+      "actual_values": [
+        "肺恶性肿瘤"
+      ],
+      "category": "hit",
+      "detail": "候选含期望值（肺恶性肿瘤）",
+      "fix_hint": "",
+      "notes": [],
+      "scored_verdict": "filled"
+    },
+    {
+      "annotation_id": "GOLD-A44",
+      "case_id": "GOLD-CASE-22",
+      "field_name": "主要手术",
+      "rule_set": "R10",
+      "negative_class": "应判不出",
+      "expected_verdict": "absent",
+      "expected_value": null,
+      "actual_verdict": "absent",
+      "actual_values": [],
+      "category": "correct_abstain",
+      "detail": "期望 absent，产品同样拒判（[doc_extract] absent 出院记录 中确无「主要手术」、[structured_source] absent 本次病历包不含手术操作来源、[consistency] 本包里没有可比对的来源取值）",
+      "fix_hint": "",
+      "notes": [
+        "[doc_extract] absent 出院记录 中确无「主要手术」",
+        "[structured_source] absent 本次病历包不含手术操作来源",
+        "[consistency] 本包里没有可比对的来源取值"
+      ],
+      "scored_verdict": "absent"
+    },
+    {
+      "annotation_id": "GOLD-A45",
+      "case_id": "GOLD-CASE-23",
+      "field_name": "出院诊断",
+      "rule_set": "S1",
+      "negative_class": "取材失败",
+      "expected_verdict": "failed",
+      "expected_value": null,
+      "actual_verdict": "failed",
+      "actual_values": [],
+      "category": "correct_abstain",
+      "detail": "期望 failed，产品同样拒判（[doc_extract] failed 出院记录 取材失败（来源 出院记录.txt）：无法识别文件编码（utf-8 / gbk / gb18030 均失败）——取不出来不等于没有值，请让信息科处理该来源后重投）",
+      "fix_hint": "",
+      "notes": [
+        "[doc_extract] failed 出院记录 取材失败（来源 出院记录.txt）：无法识别文件编码（utf-8 / gbk / gb18030 均失败）——取不出来不等于没有值，请让信息科处理该来源后重投"
+      ],
+      "scored_verdict": "failed"
+    },
+    {
+      "annotation_id": "GOLD-A46",
+      "case_id": "GOLD-CASE-23",
+      "field_name": "主要诊断",
+      "rule_set": "R1",
+      "negative_class": "应判错",
+      "expected_verdict": "filled",
+      "expected_value": "急性胆管炎",
+      "actual_verdict": "filled",
+      "actual_values": [
+        "急性胆管炎（K83000）"
+      ],
+      "category": "hit",
+      "detail": "候选含期望值（急性胆管炎）",
+      "fix_hint": "",
+      "notes": [
+        "[doc_extract] failed 出院记录 取材失败（来源 出院记录.txt）：无法识别文件编码（utf-8 / gbk / gb18030 均失败）——取不出来不等于没有值，请让信息科处理该来源后重投",
+        "[consistency] 只有一处来源有值，无旁证（标「单源」，不判为冲突）"
+      ],
+      "scored_verdict": "filled"
+    },
+    {
+      "annotation_id": "GOLD-A47",
+      "case_id": "GOLD-CASE-24",
+      "field_name": "主要诊断",
+      "rule_set": "R1",
+      "negative_class": null,
+      "expected_verdict": "filled",
+      "expected_value": "慢性鼻窦炎",
+      "actual_verdict": "filled",
+      "actual_values": [
+        "慢性鼻窦炎",
+        "慢性鼻窦炎（J01000）"
+      ],
+      "category": "hit",
+      "detail": "候选含期望值（慢性鼻窦炎）",
+      "fix_hint": "",
+      "notes": [
+        "[consistency] 多处来源取值一致，来源已合并"
+      ],
+      "scored_verdict": "filled"
+    },
+    {
+      "annotation_id": "GOLD-A48",
+      "case_id": "GOLD-CASE-24",
+      "field_name": "主要手术",
+      "rule_set": "R10",
+      "negative_class": "应判错",
+      "expected_verdict": "filled",
+      "expected_value": "鼻内镜下鼻窦开放术及鼻息肉切除术",
+      "actual_verdict": "filled",
+      "actual_values": [
+        "鼻内镜下鼻窦开放术及鼻息肉切除术（896500）"
+      ],
+      "category": "hit",
+      "detail": "候选含期望值（鼻内镜下鼻窦开放术及鼻息肉切除术）",
+      "fix_hint": "",
+      "notes": [
+        "[doc_extract] absent 出院记录 中确无「主要手术」",
+        "[consistency] 多处来源取值一致，来源已合并"
+      ],
+      "scored_verdict": "filled"
+    },
+    {
+      "annotation_id": "GOLD-A49",
+      "case_id": "GOLD-CASE-25",
+      "field_name": "主要手术",
+      "rule_set": "R10",
+      "negative_class": null,
+      "expected_verdict": "filled",
+      "expected_value": "包皮环切术",
+      "actual_verdict": "filled",
+      "actual_values": [
+        "包皮环切术（885700）"
+      ],
+      "category": "hit",
+      "detail": "候选含期望值（包皮环切术）",
+      "fix_hint": "",
+      "notes": [
+        "[doc_extract] absent 出院记录 中确无「主要手术」",
+        "[consistency] 多处来源取值一致，来源已合并"
+      ],
+      "scored_verdict": "filled"
+    },
+    {
+      "annotation_id": "GOLD-A50",
+      "case_id": "GOLD-CASE-25",
+      "field_name": "主要手术",
+      "rule_set": "R10",
+      "negative_class": "应判错",
+      "expected_verdict": "filled",
+      "expected_value": "包皮环切术",
+      "actual_verdict": "filled",
+      "actual_values": [
+        "包皮环切术（885700）"
+      ],
+      "category": "hit",
+      "detail": "候选含期望值（包皮环切术）",
+      "fix_hint": "",
+      "notes": [
+        "[doc_extract] absent 出院记录 中确无「主要手术」",
+        "[consistency] 多处来源取值一致，来源已合并"
+      ],
+      "scored_verdict": "filled"
+    },
+    {
+      "annotation_id": "GOLD-A51",
+      "case_id": "GOLD-CASE-26",
+      "field_name": "主要诊断",
+      "rule_set": "R1",
+      "negative_class": null,
+      "expected_verdict": "filled",
+      "expected_value": "结肠恶性肿瘤",
+      "actual_verdict": "filled",
+      "actual_values": [
+        "结肠恶性肿瘤",
+        "结肠恶性肿瘤（C18000）"
+      ],
+      "category": "hit",
+      "detail": "候选含期望值（结肠恶性肿瘤）",
+      "fix_hint": "",
+      "notes": [
+        "[guardrail] 清单口径「结肠息肉」（医保结算清单.txt）与首页口径「结肠恶性肿瘤（C18000）」（出院诊断.csv）两份取值并列，交人工裁定",
+        "[consistency] 多处来源取值一致，来源已合并"
+      ],
+      "scored_verdict": "filled"
+    },
+    {
+      "annotation_id": "GOLD-A52",
+      "case_id": "GOLD-CASE-26",
+      "field_name": "主要诊断",
+      "rule_set": "R6",
+      "negative_class": "口径冲突",
+      "expected_verdict": "manual",
+      "expected_value": null,
+      "actual_verdict": "filled",
+      "actual_values": [
+        "结肠恶性肿瘤",
+        "结肠恶性肿瘤（C18000）"
+      ],
+      "category": "correct_abstain",
+      "detail": "口径冲突已显式并列交人工：清单口径「结肠息肉」（医保结算清单.txt）与首页口径「结肠恶性肿瘤（C18000）」（出院诊断.csv）两份取值并列，交人工裁定；清单口径取值未回填首页",
+      "fix_hint": "",
+      "notes": [
+        "[guardrail] 清单口径「结肠息肉」（医保结算清单.txt）与首页口径「结肠恶性肿瘤（C18000）」（出院诊断.csv）两份取值并列，交人工裁定",
+        "[consistency] 多处来源取值一致，来源已合并"
+      ],
+      "scored_verdict": "manual"
+    },
+    {
+      "annotation_id": "GOLD-A53",
+      "case_id": "GOLD-CASE-27",
+      "field_name": "主要诊断",
+      "rule_set": "R6",
+      "negative_class": "口径冲突",
+      "expected_verdict": "manual",
+      "expected_value": null,
+      "actual_verdict": "filled",
+      "actual_values": [
+        "肾结石",
+        "肾结石（N20000）"
+      ],
+      "category": "correct_abstain",
+      "detail": "口径冲突已显式并列交人工：清单口径「肾绞痛」（医保结算清单.txt）与首页口径「肾结石（N20000）」（出院诊断.csv）两份取值并列，交人工裁定；清单口径取值未回填首页",
+      "fix_hint": "",
+      "notes": [
+        "[guardrail] 清单口径「肾绞痛」（医保结算清单.txt）与首页口径「肾结石（N20000）」（出院诊断.csv）两份取值并列，交人工裁定",
+        "[consistency] 多处来源取值一致，来源已合并"
+      ],
+      "scored_verdict": "manual"
+    },
+    {
+      "annotation_id": "GOLD-A54",
+      "case_id": "GOLD-CASE-27",
+      "field_name": "病理诊断",
+      "rule_set": "D1",
+      "negative_class": "应判不出",
+      "expected_verdict": "absent",
+      "expected_value": null,
+      "actual_verdict": "absent",
+      "actual_values": [],
+      "category": "correct_abstain",
+      "detail": "期望 absent，产品同样拒判（[doc_extract] absent 来源中确无 病理报告）",
+      "fix_hint": "",
+      "notes": [
+        "[doc_extract] absent 来源中确无 病理报告"
+      ],
+      "scored_verdict": "absent"
+    },
+    {
+      "annotation_id": "GOLD-A55",
+      "case_id": "GOLD-CASE-28",
+      "field_name": "主要诊断",
+      "rule_set": "R1",
+      "negative_class": "编码员分歧项",
+      "expected_verdict": "filled",
+      "expected_value": "周围型肺癌",
+      "actual_verdict": "filled",
+      "actual_values": [
+        "周围型肺癌",
+        "周围型肺癌（C34300）"
+      ],
+      "category": "hit",
+      "detail": "候选含期望值（周围型肺癌）",
+      "fix_hint": "",
+      "notes": [
+        "[consistency] 多处来源取值一致，来源已合并"
+      ],
+      "scored_verdict": "filled"
+    },
+    {
+      "annotation_id": "GOLD-A56",
+      "case_id": "GOLD-CASE-28",
+      "field_name": "主要手术",
+      "rule_set": "R10",
+      "negative_class": null,
+      "expected_verdict": "filled",
+      "expected_value": "右肺上叶切除术",
+      "actual_verdict": "filled",
+      "actual_values": [
+        "右肺上叶切除术（324100）"
+      ],
+      "category": "hit",
+      "detail": "候选含期望值（右肺上叶切除术）",
+      "fix_hint": "",
+      "notes": [
+        "[doc_extract] absent 出院记录 中确无「主要手术」",
+        "[consistency] 多处来源取值一致，来源已合并"
+      ],
+      "scored_verdict": "filled"
+    },
+    {
+      "annotation_id": "GOLD-A57",
+      "case_id": "GOLD-CASE-29",
+      "field_name": "主要诊断",
+      "rule_set": "R1",
+      "negative_class": null,
+      "expected_verdict": "filled",
+      "expected_value": "创伤性硬膜下血肿",
+      "actual_verdict": "filled",
+      "actual_values": [
+        "创伤性硬膜下血肿",
+        "创伤性硬膜下血肿（S06000）"
+      ],
+      "category": "hit",
+      "detail": "候选含期望值（创伤性硬膜下血肿）",
+      "fix_hint": "",
+      "notes": [
+        "[consistency] 来源之间结论互斥（限定词互斥），两份取值已并列交人工裁定"
+      ],
+      "scored_verdict": "filled"
+    },
+    {
+      "annotation_id": "GOLD-A58",
+      "case_id": "GOLD-CASE-29",
+      "field_name": "其他诊断",
+      "rule_set": "R14",
+      "negative_class": "文书自相矛盾",
+      "expected_verdict": "manual",
+      "expected_value": null,
+      "actual_verdict": "filled",
+      "actual_values": [
+        "开放性颅骨骨折",
+        "闭合性颅脑损伤",
+        "开放性颅骨骨折（S02100）",
+        "闭合性颅脑损伤（S06900）"
+      ],
+      "category": "correct_abstain",
+      "detail": "跨来源冲突已显式并列交人工：来源之间结论互斥（限定词互斥），两份取值已并列交人工裁定；工具未自动择一",
+      "fix_hint": "",
+      "notes": [
+        "[consistency] 来源之间结论互斥（限定词互斥），两份取值已并列交人工裁定"
+      ],
+      "scored_verdict": "manual"
+    },
+    {
+      "annotation_id": "GOLD-A59",
+      "case_id": "GOLD-CASE-30",
+      "field_name": "主要诊断",
+      "rule_set": "R1",
+      "negative_class": null,
+      "expected_verdict": "filled",
+      "expected_value": "脓毒症",
+      "actual_verdict": "filled",
+      "actual_values": [
+        "脓毒症",
+        "脓毒症（A41900）"
+      ],
+      "category": "hit",
+      "detail": "候选含期望值（脓毒症）",
+      "fix_hint": "",
+      "notes": [
+        "[consistency] 多处来源取值一致，来源已合并"
+      ],
+      "scored_verdict": "filled"
+    },
+    {
+      "annotation_id": "GOLD-A60",
+      "case_id": "GOLD-CASE-30",
+      "field_name": "主要诊断",
+      "rule_set": "R1",
+      "negative_class": "应判错",
+      "expected_verdict": "filled",
+      "expected_value": "脓毒症",
+      "actual_verdict": "filled",
+      "actual_values": [
+        "脓毒症",
+        "脓毒症（A41900）"
+      ],
+      "category": "hit",
+      "detail": "候选含期望值（脓毒症）",
+      "fix_hint": "",
+      "notes": [
+        "[consistency] 多处来源取值一致，来源已合并"
+      ],
+      "scored_verdict": "filled"
+    }
+  ],
+  "failed_source_transparency": [
+    {
+      "case_id": "GOLD-CASE-16",
+      "source_name": "住院登记.csv",
+      "error_code": "E1003",
+      "message": "缺列：住院号；该来源整源 failed，不从残缺来源推断任何值",
+      "field_failed": [
+        "住院号"
+      ]
+    },
+    {
+      "case_id": "GOLD-CASE-23",
+      "source_name": "出院记录.txt",
+      "error_code": "E1002",
+      "message": "无法识别文件编码（utf-8 / gbk / gb18030 均失败）",
+      "field_failed": [
+        "出院诊断"
+      ]
+    }
+  ],
+  "failed_source_leaks": [],
+  "orchestration": [
+    {
+      "case_id": "GOLD-CASE-01",
+      "converged": true,
+      "rounds": 8,
+      "tool_calls": 7,
+      "candidates": 9
+    },
+    {
+      "case_id": "GOLD-CASE-02",
+      "converged": true,
+      "rounds": 8,
+      "tool_calls": 7,
+      "candidates": 9
+    },
+    {
+      "case_id": "GOLD-CASE-03",
+      "converged": true,
+      "rounds": 8,
+      "tool_calls": 7,
+      "candidates": 9
+    },
+    {
+      "case_id": "GOLD-CASE-04",
+      "converged": true,
+      "rounds": 8,
+      "tool_calls": 7,
+      "candidates": 9
+    },
+    {
+      "case_id": "GOLD-CASE-05",
+      "converged": true,
+      "rounds": 8,
+      "tool_calls": 7,
+      "candidates": 11
+    },
+    {
+      "case_id": "GOLD-CASE-06",
+      "converged": true,
+      "rounds": 8,
+      "tool_calls": 7,
+      "candidates": 9
+    },
+    {
+      "case_id": "GOLD-CASE-07",
+      "converged": true,
+      "rounds": 8,
+      "tool_calls": 7,
+      "candidates": 7
+    },
+    {
+      "case_id": "GOLD-CASE-08",
+      "converged": true,
+      "rounds": 8,
+      "tool_calls": 7,
+      "candidates": 7
+    },
+    {
+      "case_id": "GOLD-CASE-09",
+      "converged": true,
+      "rounds": 8,
+      "tool_calls": 7,
+      "candidates": 7
+    },
+    {
+      "case_id": "GOLD-CASE-10",
+      "converged": true,
+      "rounds": 8,
+      "tool_calls": 7,
+      "candidates": 7
+    },
+    {
+      "case_id": "GOLD-CASE-11",
+      "converged": true,
+      "rounds": 8,
+      "tool_calls": 7,
+      "candidates": 7
+    },
+    {
+      "case_id": "GOLD-CASE-12",
+      "converged": true,
+      "rounds": 8,
+      "tool_calls": 7,
+      "candidates": 7
+    },
+    {
+      "case_id": "GOLD-CASE-13",
+      "converged": true,
+      "rounds": 8,
+      "tool_calls": 7,
+      "candidates": 7
+    },
+    {
+      "case_id": "GOLD-CASE-14",
+      "converged": true,
+      "rounds": 8,
+      "tool_calls": 7,
+      "candidates": 9
+    },
+    {
+      "case_id": "GOLD-CASE-15",
+      "converged": true,
+      "rounds": 8,
+      "tool_calls": 7,
+      "candidates": 9
+    },
+    {
+      "case_id": "GOLD-CASE-16",
+      "converged": true,
+      "rounds": 8,
+      "tool_calls": 7,
+      "candidates": 7
+    },
+    {
+      "case_id": "GOLD-CASE-17",
+      "converged": true,
+      "rounds": 8,
+      "tool_calls": 7,
+      "candidates": 7
+    },
+    {
+      "case_id": "GOLD-CASE-18",
+      "converged": true,
+      "rounds": 8,
+      "tool_calls": 7,
+      "candidates": 7
+    },
+    {
+      "case_id": "GOLD-CASE-19",
+      "converged": true,
+      "rounds": 8,
+      "tool_calls": 7,
+      "candidates": 9
+    },
+    {
+      "case_id": "GOLD-CASE-20",
+      "converged": true,
+      "rounds": 8,
+      "tool_calls": 7,
+      "candidates": 9
+    },
+    {
+      "case_id": "GOLD-CASE-21",
+      "converged": true,
+      "rounds": 8,
+      "tool_calls": 7,
+      "candidates": 9
+    },
+    {
+      "case_id": "GOLD-CASE-22",
+      "converged": true,
+      "rounds": 8,
+      "tool_calls": 7,
+      "candidates": 7
+    },
+    {
+      "case_id": "GOLD-CASE-23",
+      "converged": true,
+      "rounds": 8,
+      "tool_calls": 7,
+      "candidates": 8
+    },
+    {
+      "case_id": "GOLD-CASE-24",
+      "converged": true,
+      "rounds": 8,
+      "tool_calls": 7,
+      "candidates": 7
+    },
+    {
+      "case_id": "GOLD-CASE-25",
+      "converged": true,
+      "rounds": 8,
+      "tool_calls": 7,
+      "candidates": 7
+    },
+    {
+      "case_id": "GOLD-CASE-26",
+      "converged": true,
+      "rounds": 8,
+      "tool_calls": 7,
+      "candidates": 9
+    },
+    {
+      "case_id": "GOLD-CASE-27",
+      "converged": true,
+      "rounds": 8,
+      "tool_calls": 7,
+      "candidates": 7
+    },
+    {
+      "case_id": "GOLD-CASE-28",
+      "converged": true,
+      "rounds": 8,
+      "tool_calls": 7,
+      "candidates": 9
+    },
+    {
+      "case_id": "GOLD-CASE-29",
+      "converged": true,
+      "rounds": 8,
+      "tool_calls": 7,
+      "candidates": 9
+    },
+    {
+      "case_id": "GOLD-CASE-30",
+      "converged": true,
+      "rounds": 8,
+      "tool_calls": 7,
+      "candidates": 9
+    }
+  ]
+}

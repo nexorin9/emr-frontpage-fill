@@ -1,0 +1,2065 @@
+{
+  "schema": "frontpage-fill/benchmark/1",
+  "timing": {
+    "phases": {
+      "ingest": {
+        "n": 350,
+        "min": 0.000126,
+        "p25": 0.001839,
+        "median": 0.001932,
+        "p75": 0.002009,
+        "p90": 0.0021,
+        "max": 0.011996,
+        "mean": 0.001827
+      },
+      "extract": {
+        "n": 350,
+        "min": 0.000366,
+        "p25": 0.00047,
+        "median": 0.000498,
+        "p75": 0.000533,
+        "p90": 0.000567,
+        "max": 0.000598,
+        "mean": 0.000501
+      },
+      "guard": {
+        "n": 350,
+        "min": 0.000176,
+        "p25": 0.000325,
+        "median": 0.00037,
+        "p75": 0.000387,
+        "p90": 0.000403,
+        "max": 0.009507,
+        "mean": 0.000378
+      },
+      "confirm": {
+        "n": 350,
+        "min": 0.000164,
+        "p25": 0.000207,
+        "median": 0.000221,
+        "p75": 0.000238,
+        "p90": 0.000252,
+        "max": 0.000273,
+        "mean": 0.000222
+      }
+    },
+    "machine_side": {
+      "total": {
+        "n": 350,
+        "min": 0.000864,
+        "p25": 0.00287,
+        "median": 0.003008,
+        "p75": 0.00316,
+        "p90": 0.003278,
+        "max": 0.012895,
+        "mean": 0.002928
+      }
+    },
+    "per_field": {
+      "n": 1390,
+      "min": 1.9e-05,
+      "p25": 3.4e-05,
+      "median": 3.7e-05,
+      "p75": 3.9e-05,
+      "p90": 4.2e-05,
+      "max": 5.6e-05,
+      "mean": 3.6e-05
+    },
+    "corpus": {
+      "n": 320,
+      "documents": {
+        "n": 320,
+        "min": 1.0,
+        "p25": 1.0,
+        "median": 1.0,
+        "p75": 1.0,
+        "p90": 1.0,
+        "max": 1.0,
+        "mean": 1.0
+      },
+      "doc_chars": {
+        "n": 320,
+        "min": 419.0,
+        "p25": 445.75,
+        "median": 460.5,
+        "p75": 475.25,
+        "p90": 488.1,
+        "max": 516.0,
+        "mean": 460.7375
+      },
+      "candidates": {
+        "n": 320,
+        "min": 7.0,
+        "p25": 7.0,
+        "median": 9.0,
+        "p75": 11.0,
+        "p90": 11.0,
+        "max": 11.0,
+        "mean": 8.728125
+      },
+      "quote_chars": {
+        "n": 320,
+        "min": 6.0,
+        "p25": 15.75,
+        "median": 19.0,
+        "p75": 23.0,
+        "p90": 27.0,
+        "max": 37.0,
+        "mean": 19.38125
+      },
+      "anchors": {
+        "verified": 1141,
+        "failed": 0,
+        "no_value": 131
+      },
+      "fields_blocked": 8
+    },
+    "gold": {
+      "n": 30,
+      "documents": {
+        "n": 30,
+        "min": 0.0,
+        "p25": 1.25,
+        "median": 2.0,
+        "p75": 2.0,
+        "p90": 3.0,
+        "max": 3.0,
+        "mean": 1.833333
+      },
+      "doc_chars": {
+        "n": 30,
+        "min": 0.0,
+        "p25": 327.0,
+        "median": 392.5,
+        "p75": 412.5,
+        "p90": 483.2,
+        "max": 541.0,
+        "mean": 375.233333
+      },
+      "candidates": {
+        "n": 30,
+        "min": 7.0,
+        "p25": 7.0,
+        "median": 8.5,
+        "p75": 9.0,
+        "p90": 9.0,
+        "max": 11.0,
+        "mean": 8.1
+      },
+      "quote_chars": {
+        "n": 30,
+        "min": 6.0,
+        "p25": 15.0,
+        "median": 18.5,
+        "p75": 23.75,
+        "p90": 26.1,
+        "max": 50.0,
+        "mean": 19.1
+      },
+      "anchors": {
+        "verified": 80,
+        "failed": 0,
+        "no_value": 38
+      },
+      "fields_blocked": 2
+    }
+  },
+  "mer_tq": {
+    "MER-TQ-03": {
+      "name": "主要诊断填写正确率",
+      "denominator": 24,
+      "correct": 24,
+      "rate": 1.0,
+      "annotations": 28,
+      "annotations_passed": 28,
+      "annotation_rate": 1.0,
+      "failed": []
+    },
+    "MER-TQ-04": {
+      "name": "主要诊断编码正确率",
+      "denominator": 3,
+      "correct": 2,
+      "rate": 0.6666666666666666,
+      "annotations": 3,
+      "annotations_passed": 2,
+      "annotation_rate": 0.6666666666666666,
+      "failed": [
+        {
+          "case_id": "GOLD-CASE-07",
+          "field_name": "诊断代码",
+          "expected_verdict": "filled",
+          "expected_value": "O82000",
+          "detail": "产品产出编码 O82000，但三层校验有发现（structure_charset）"
+        }
+      ]
+    },
+    "MER-TQ-05": {
+      "name": "主要手术填写正确率",
+      "denominator": 13,
+      "correct": 13,
+      "rate": 1.0,
+      "annotations": 15,
+      "annotations_passed": 15,
+      "annotation_rate": 1.0,
+      "failed": []
+    },
+    "MER-TQ-06": {
+      "name": "主要手术编码正确率",
+      "denominator": 1,
+      "correct": 0,
+      "rate": 0.0,
+      "annotations": 1,
+      "annotations_passed": 0,
+      "annotation_rate": 0.0,
+      "failed": [
+        {
+          "case_id": "GOLD-CASE-13",
+          "field_name": "手术代码",
+          "expected_verdict": "manual",
+          "expected_value": "",
+          "detail": "产品未对编码 068100 显式标「字典未覆盖」"
+        }
+      ]
+    },
+    "per_case": [
+      {
+        "case_id": "GOLD-CASE-01",
+        "diag_name_product": "急性化脓性阑尾炎（穿孔性）",
+        "diag_codes": [
+          "K35100"
+        ],
+        "diag_code_layer": "violation",
+        "op_name_product": "腹腔镜下阑尾切除术",
+        "op_codes": [
+          "470700"
+        ],
+        "op_code_layer": "violation",
+        "adjudication_fields": "",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-01",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "急性化脓性阑尾炎（穿孔性）",
+            "passed": true,
+            "detail": "产品取值「急性化脓性阑尾炎（穿孔性）」与标注一致"
+          },
+          {
+            "case_id": "GOLD-CASE-01",
+            "field_name": "主要手术",
+            "metric": "MER-TQ-05",
+            "expected_verdict": "filled",
+            "expected_value": "腹腔镜下阑尾切除术",
+            "passed": true,
+            "detail": "产品取值「腹腔镜下阑尾切除术」与标注一致"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-02",
+        "diag_name_product": "社区获得性肺炎（重症）",
+        "diag_codes": [
+          "J18900"
+        ],
+        "diag_code_layer": "violation",
+        "op_name_product": "",
+        "op_codes": [],
+        "op_code_layer": "not_applicable",
+        "adjudication_fields": "",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-02",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "社区获得性肺炎（重症）",
+            "passed": true,
+            "detail": "产品取值「社区获得性肺炎（重症）」与标注一致"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-03",
+        "diag_name_product": "股骨颈骨折",
+        "diag_codes": [
+          "S72000"
+        ],
+        "diag_code_layer": "violation",
+        "op_name_product": "右侧人工全髋关节置换术",
+        "op_codes": [
+          "815300"
+        ],
+        "op_code_layer": "violation",
+        "adjudication_fields": "",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-03",
+            "field_name": "主要手术",
+            "metric": "MER-TQ-05",
+            "expected_verdict": "filled",
+            "expected_value": "右侧人工全髋关节置换术",
+            "passed": true,
+            "detail": "产品取值「右侧人工全髋关节置换术」与标注一致"
+          },
+          {
+            "case_id": "GOLD-CASE-03",
+            "field_name": "主要手术",
+            "metric": "MER-TQ-05",
+            "expected_verdict": "filled",
+            "expected_value": "右侧人工全髋关节置换术",
+            "passed": true,
+            "detail": "产品取值「右侧人工全髋关节置换术」与标注一致"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-04",
+        "diag_name_product": "急性 ST 段抬高型心肌梗死",
+        "diag_codes": [
+          "I21000"
+        ],
+        "diag_code_layer": "violation",
+        "op_name_product": "冠状动脉造影及经皮冠状动脉药物洗脱支架植入术",
+        "op_codes": [
+          "884100"
+        ],
+        "op_code_layer": "violation",
+        "adjudication_fields": "",
+        "annotations": []
+      },
+      {
+        "case_id": "GOLD-CASE-05",
+        "diag_name_product": "急性胆囊炎",
+        "diag_codes": [
+          "K81000"
+        ],
+        "diag_code_layer": "violation",
+        "op_name_product": "腹腔镜下胆囊切除术",
+        "op_codes": [
+          "515300"
+        ],
+        "op_code_layer": "violation",
+        "adjudication_fields": "",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-05",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "急性胆囊炎",
+            "passed": true,
+            "detail": "产品取值「急性胆囊炎」与标注一致"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-06",
+        "diag_name_product": "脑梗死",
+        "diag_codes": [
+          "I63000"
+        ],
+        "diag_code_layer": "violation",
+        "op_name_product": "",
+        "op_codes": [],
+        "op_code_layer": "not_applicable",
+        "adjudication_fields": "主要诊断",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-06",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "脑梗死",
+            "passed": true,
+            "detail": "产品取值「脑梗死」与标注一致"
+          },
+          {
+            "case_id": "GOLD-CASE-06",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "manual",
+            "expected_value": "",
+            "passed": true,
+            "detail": "产品把口径冲突交人工，未自动择一"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-07",
+        "diag_name_product": "头位顺产（剖宫产）",
+        "diag_codes": [
+          "O82000"
+        ],
+        "diag_code_layer": "violation",
+        "op_name_product": "子宫下段剖宫产术",
+        "op_codes": [
+          "741001"
+        ],
+        "op_code_layer": "violation",
+        "adjudication_fields": "",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-07",
+            "field_name": "主要手术",
+            "metric": "MER-TQ-05",
+            "expected_verdict": "filled",
+            "expected_value": "子宫下段剖宫产术",
+            "passed": true,
+            "detail": "产品取值「子宫下段剖宫产术」与标注一致"
+          },
+          {
+            "case_id": "GOLD-CASE-07",
+            "field_name": "诊断代码",
+            "metric": "MER-TQ-04",
+            "expected_verdict": "filled",
+            "expected_value": "O82000",
+            "passed": false,
+            "detail": "产品产出编码 O82000，但三层校验有发现（structure_charset）"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-08",
+        "diag_name_product": "腹股沟疝（嵌顿性）",
+        "diag_codes": [
+          "K40000"
+        ],
+        "diag_code_layer": "violation",
+        "op_name_product": "右侧腹股沟无张力疝修补术",
+        "op_codes": [
+          "534100"
+        ],
+        "op_code_layer": "violation",
+        "adjudication_fields": "",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-08",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "腹股沟疝（嵌顿性）",
+            "passed": true,
+            "detail": "产品取值「腹股沟疝（嵌顿性）」与标注一致"
+          },
+          {
+            "case_id": "GOLD-CASE-08",
+            "field_name": "主要手术",
+            "metric": "MER-TQ-05",
+            "expected_verdict": "filled",
+            "expected_value": "右侧腹股沟无张力疝修补术",
+            "passed": true,
+            "detail": "产品取值「右侧腹股沟无张力疝修补术」与标注一致"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-09",
+        "diag_name_product": "2 型糖尿病伴酮症酸中毒",
+        "diag_codes": [
+          "E1101"
+        ],
+        "diag_code_layer": "violation",
+        "op_name_product": "",
+        "op_codes": [],
+        "op_code_layer": "not_applicable",
+        "adjudication_fields": "",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-09",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "2 型糖尿病伴酮症酸中毒",
+            "passed": true,
+            "detail": "产品取值「2 型糖尿病伴酮症酸中毒」与标注一致"
+          },
+          {
+            "case_id": "GOLD-CASE-09",
+            "field_name": "诊断代码",
+            "metric": "MER-TQ-04",
+            "expected_verdict": "failed",
+            "expected_value": "",
+            "passed": true,
+            "detail": "编码 E1101 被显式拦下（structure_charset）"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-10",
+        "diag_name_product": "慢性阻塞性肺疾病伴急性加重",
+        "diag_codes": [
+          "J44100"
+        ],
+        "diag_code_layer": "violation",
+        "op_name_product": "",
+        "op_codes": [],
+        "op_code_layer": "not_applicable",
+        "adjudication_fields": "",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-10",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "慢性阻塞性肺疾病伴急性加重",
+            "passed": true,
+            "detail": "产品取值「慢性阻塞性肺疾病伴急性加重」与标注一致"
+          },
+          {
+            "case_id": "GOLD-CASE-10",
+            "field_name": "主要手术",
+            "metric": "MER-TQ-05",
+            "expected_verdict": "absent",
+            "expected_value": "",
+            "passed": true,
+            "detail": "产品终态与标注一致（absent）"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-11",
+        "diag_name_product": "前列腺增生",
+        "diag_codes": [
+          "N40000"
+        ],
+        "diag_code_layer": "violation",
+        "op_name_product": "经尿道前列腺电切术",
+        "op_codes": [
+          "596200"
+        ],
+        "op_code_layer": "violation",
+        "adjudication_fields": "",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-11",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "前列腺增生",
+            "passed": true,
+            "detail": "产品取值「前列腺增生」与标注一致"
+          },
+          {
+            "case_id": "GOLD-CASE-11",
+            "field_name": "主要手术",
+            "metric": "MER-TQ-05",
+            "expected_verdict": "filled",
+            "expected_value": "经尿道前列腺电切术",
+            "passed": true,
+            "detail": "产品取值「经尿道前列腺电切术」与标注一致"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-12",
+        "diag_name_product": "腰椎间盘突出症",
+        "diag_codes": [
+          "M51200"
+        ],
+        "diag_code_layer": "violation",
+        "op_name_product": "后路腰椎椎间盘髓核摘除术",
+        "op_codes": [
+          "805100"
+        ],
+        "op_code_layer": "violation",
+        "adjudication_fields": "",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-12",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "腰椎间盘突出症",
+            "passed": true,
+            "detail": "产品取值「腰椎间盘突出症」与标注一致"
+          },
+          {
+            "case_id": "GOLD-CASE-12",
+            "field_name": "主要手术",
+            "metric": "MER-TQ-05",
+            "expected_verdict": "filled",
+            "expected_value": "后路腰椎椎间盘髓核摘除术",
+            "passed": true,
+            "detail": "产品取值「后路腰椎椎间盘髓核摘除术」与标注一致"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-13",
+        "diag_name_product": "甲状腺结节",
+        "diag_codes": [
+          "E04000"
+        ],
+        "diag_code_layer": "violation",
+        "op_name_product": "甲状腺右侧腺叶部分切除术",
+        "op_codes": [
+          "068100"
+        ],
+        "op_code_layer": "violation",
+        "adjudication_fields": "",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-13",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "甲状腺结节",
+            "passed": true,
+            "detail": "产品取值「甲状腺结节」与标注一致"
+          },
+          {
+            "case_id": "GOLD-CASE-13",
+            "field_name": "手术代码",
+            "metric": "MER-TQ-06",
+            "expected_verdict": "manual",
+            "expected_value": "",
+            "passed": false,
+            "detail": "产品未对编码 068100 显式标「字典未覆盖」"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-14",
+        "diag_name_product": "胃癌",
+        "diag_codes": [
+          "C16000"
+        ],
+        "diag_code_layer": "violation",
+        "op_name_product": "腹腔镜下胃癌根治术",
+        "op_codes": [
+          "435600"
+        ],
+        "op_code_layer": "violation",
+        "adjudication_fields": "主要诊断",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-14",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "胃癌",
+            "passed": true,
+            "detail": "产品取值「胃癌」与标注一致"
+          },
+          {
+            "case_id": "GOLD-CASE-14",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "manual",
+            "expected_value": "",
+            "passed": true,
+            "detail": "产品把口径冲突交人工，未自动择一"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-15",
+        "diag_name_product": "乳腺癌",
+        "diag_codes": [
+          "C50000"
+        ],
+        "diag_code_layer": "violation",
+        "op_name_product": "右乳癌改良根治术",
+        "op_codes": [
+          "854000"
+        ],
+        "op_code_layer": "violation",
+        "adjudication_fields": "",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-15",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "乳腺癌",
+            "passed": true,
+            "detail": "产品取值「乳腺癌」与标注一致"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-16",
+        "diag_name_product": "肺炎（支原体肺炎）",
+        "diag_codes": [
+          "J15200"
+        ],
+        "diag_code_layer": "violation",
+        "op_name_product": "",
+        "op_codes": [],
+        "op_code_layer": "not_applicable",
+        "adjudication_fields": "",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-16",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "肺炎（支原体肺炎）",
+            "passed": true,
+            "detail": "产品取值「肺炎（支原体肺炎）」与标注一致"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-17",
+        "diag_name_product": "急性阑尾炎",
+        "diag_codes": [
+          "K35900"
+        ],
+        "diag_code_layer": "violation",
+        "op_name_product": "腹腔镜下阑尾切除术",
+        "op_codes": [
+          "470700"
+        ],
+        "op_code_layer": "violation",
+        "adjudication_fields": "",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-17",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "急性阑尾炎",
+            "passed": true,
+            "detail": "产品取值「急性阑尾炎」与标注一致"
+          },
+          {
+            "case_id": "GOLD-CASE-17",
+            "field_name": "诊断代码",
+            "metric": "MER-TQ-04",
+            "expected_verdict": "failed",
+            "expected_value": "",
+            "passed": true,
+            "detail": "编码 K35900 被显式拦下（structure_charset）"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-18",
+        "diag_name_product": "胆囊结石",
+        "diag_codes": [
+          "K80000"
+        ],
+        "diag_code_layer": "violation",
+        "op_name_product": "",
+        "op_codes": [],
+        "op_code_layer": "not_applicable",
+        "adjudication_fields": "",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-18",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "胆囊结石",
+            "passed": true,
+            "detail": "产品取值「胆囊结石」与标注一致"
+          },
+          {
+            "case_id": "GOLD-CASE-18",
+            "field_name": "主要手术",
+            "metric": "MER-TQ-05",
+            "expected_verdict": "absent",
+            "expected_value": "",
+            "passed": true,
+            "detail": "产品终态与标注一致（absent）"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-19",
+        "diag_name_product": "腰椎压缩性骨折",
+        "diag_codes": [
+          "M48500"
+        ],
+        "diag_code_layer": "violation",
+        "op_name_product": "",
+        "op_codes": [],
+        "op_code_layer": "not_applicable",
+        "adjudication_fields": "",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-19",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "腰椎压缩性骨折",
+            "passed": true,
+            "detail": "产品取值「腰椎压缩性骨折」与标注一致"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-20",
+        "diag_name_product": "上消化道出血",
+        "diag_codes": [
+          "K92200"
+        ],
+        "diag_code_layer": "violation",
+        "op_name_product": "",
+        "op_codes": [],
+        "op_code_layer": "not_applicable",
+        "adjudication_fields": "",
+        "annotations": []
+      },
+      {
+        "case_id": "GOLD-CASE-21",
+        "diag_name_product": "肾结石",
+        "diag_codes": [
+          "N20000"
+        ],
+        "diag_code_layer": "violation",
+        "op_name_product": "输尿管软镜碎石术",
+        "op_codes": [
+          "563200"
+        ],
+        "op_code_layer": "violation",
+        "adjudication_fields": "",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-21",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "肾结石",
+            "passed": true,
+            "detail": "产品取值「肾结石」与标注一致"
+          },
+          {
+            "case_id": "GOLD-CASE-21",
+            "field_name": "主要手术",
+            "metric": "MER-TQ-05",
+            "expected_verdict": "filled",
+            "expected_value": "输尿管软镜碎石术",
+            "passed": true,
+            "detail": "产品取值「输尿管软镜碎石术」与标注一致"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-22",
+        "diag_name_product": "肺部占位",
+        "diag_codes": [
+          "R91000"
+        ],
+        "diag_code_layer": "violation",
+        "op_name_product": "",
+        "op_codes": [],
+        "op_code_layer": "not_applicable",
+        "adjudication_fields": "",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-22",
+            "field_name": "主要手术",
+            "metric": "MER-TQ-05",
+            "expected_verdict": "absent",
+            "expected_value": "",
+            "passed": true,
+            "detail": "产品终态与标注一致（absent）"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-23",
+        "diag_name_product": "急性胆管炎",
+        "diag_codes": [
+          "K83000"
+        ],
+        "diag_code_layer": "indeterminate",
+        "op_name_product": "",
+        "op_codes": [],
+        "op_code_layer": "indeterminate",
+        "adjudication_fields": "",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-23",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "急性胆管炎",
+            "passed": true,
+            "detail": "产品取值「急性胆管炎」与标注一致"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-24",
+        "diag_name_product": "慢性鼻窦炎",
+        "diag_codes": [
+          "J01000"
+        ],
+        "diag_code_layer": "violation",
+        "op_name_product": "鼻内镜下鼻窦开放术及鼻息肉切除术",
+        "op_codes": [
+          "896500"
+        ],
+        "op_code_layer": "violation",
+        "adjudication_fields": "",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-24",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "慢性鼻窦炎",
+            "passed": true,
+            "detail": "产品取值「慢性鼻窦炎」与标注一致"
+          },
+          {
+            "case_id": "GOLD-CASE-24",
+            "field_name": "主要手术",
+            "metric": "MER-TQ-05",
+            "expected_verdict": "filled",
+            "expected_value": "鼻内镜下鼻窦开放术及鼻息肉切除术",
+            "passed": true,
+            "detail": "产品取值「鼻内镜下鼻窦开放术及鼻息肉切除术」与标注一致"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-25",
+        "diag_name_product": "包皮过长",
+        "diag_codes": [
+          "N48000"
+        ],
+        "diag_code_layer": "violation",
+        "op_name_product": "包皮环切术",
+        "op_codes": [
+          "885700"
+        ],
+        "op_code_layer": "violation",
+        "adjudication_fields": "",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-25",
+            "field_name": "主要手术",
+            "metric": "MER-TQ-05",
+            "expected_verdict": "filled",
+            "expected_value": "包皮环切术",
+            "passed": true,
+            "detail": "产品取值「包皮环切术」与标注一致"
+          },
+          {
+            "case_id": "GOLD-CASE-25",
+            "field_name": "主要手术",
+            "metric": "MER-TQ-05",
+            "expected_verdict": "filled",
+            "expected_value": "包皮环切术",
+            "passed": true,
+            "detail": "产品取值「包皮环切术」与标注一致"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-26",
+        "diag_name_product": "结肠恶性肿瘤",
+        "diag_codes": [
+          "C18000"
+        ],
+        "diag_code_layer": "violation",
+        "op_name_product": "腹腔镜下乙状结肠癌根治术",
+        "op_codes": [
+          "457300"
+        ],
+        "op_code_layer": "violation",
+        "adjudication_fields": "主要诊断",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-26",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "结肠恶性肿瘤",
+            "passed": true,
+            "detail": "产品取值「结肠恶性肿瘤」与标注一致"
+          },
+          {
+            "case_id": "GOLD-CASE-26",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "manual",
+            "expected_value": "",
+            "passed": true,
+            "detail": "产品把口径冲突交人工，未自动择一"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-27",
+        "diag_name_product": "肾结石",
+        "diag_codes": [
+          "N20000"
+        ],
+        "diag_code_layer": "violation",
+        "op_name_product": "",
+        "op_codes": [],
+        "op_code_layer": "not_applicable",
+        "adjudication_fields": "主要诊断",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-27",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "manual",
+            "expected_value": "",
+            "passed": true,
+            "detail": "产品把口径冲突交人工，未自动择一"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-28",
+        "diag_name_product": "周围型肺癌",
+        "diag_codes": [
+          "C34300"
+        ],
+        "diag_code_layer": "violation",
+        "op_name_product": "右肺上叶切除术",
+        "op_codes": [
+          "324100"
+        ],
+        "op_code_layer": "violation",
+        "adjudication_fields": "",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-28",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "周围型肺癌",
+            "passed": true,
+            "detail": "产品取值「周围型肺癌」与标注一致"
+          },
+          {
+            "case_id": "GOLD-CASE-28",
+            "field_name": "主要手术",
+            "metric": "MER-TQ-05",
+            "expected_verdict": "filled",
+            "expected_value": "右肺上叶切除术",
+            "passed": true,
+            "detail": "产品取值「右肺上叶切除术」与标注一致"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-29",
+        "diag_name_product": "创伤性硬膜下血肿",
+        "diag_codes": [
+          "S06000"
+        ],
+        "diag_code_layer": "violation",
+        "op_name_product": "右侧开颅血肿清除术",
+        "op_codes": [
+          "011100"
+        ],
+        "op_code_layer": "violation",
+        "adjudication_fields": "主要诊断、其他诊断",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-29",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "创伤性硬膜下血肿",
+            "passed": true,
+            "detail": "产品取值「创伤性硬膜下血肿」与标注一致"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-30",
+        "diag_name_product": "脓毒症",
+        "diag_codes": [
+          "A41900"
+        ],
+        "diag_code_layer": "violation",
+        "op_name_product": "",
+        "op_codes": [],
+        "op_code_layer": "not_applicable",
+        "adjudication_fields": "",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-30",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "脓毒症",
+            "passed": true,
+            "detail": "产品取值「脓毒症」与标注一致"
+          },
+          {
+            "case_id": "GOLD-CASE-30",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "脓毒症",
+            "passed": true,
+            "detail": "产品取值「脓毒症」与标注一致"
+          }
+        ]
+      }
+    ],
+    "notes": [
+      "**truth 只取人工标注**：分母是**有独立人工标注**的病历份数（28/30 例），truth 全部来自 `tests/gold/annotations.jsonl`（人工逐条标注）。**不拿病历包自己的结构化行当答案** —— 那正是产品的输入，拿输入当答案会得到必然为真的分数。",
+      "**填写正确（-03 / -05）**：产品按规则取到的主诊断 / 主手术候选与标注逐字相等记正确；标注判「口径冲突 / 文书自相矛盾」的例，产品必须**不自动择一**（把冲突交人工）才记正确 —— 「乱填一个」比「不填」更糟。",
+      "**编码正确（-04 / -06）**：官方定义是「编码符合国家统一发布的《疾病分类与代码国家临床版》要求」。本轮以产品 R12 / R13 三层校验（结构 → 字典映射 → 业务）的结论为准；标注判「字典未覆盖」的例，产品必须**显式标记**而非静默通过，标注判「结构不合格 / 字段缺失」的例，产品必须**显式报错**。",
+      "**本轮编码指标为什么低**：金标准语料里的编码写作**医保版 6 位**（如 K35100 / 470700），而病案首页按国家临床版要求写**带小数点的临床版**（如 K35.9 / 47.07）。守门把语料里 30 条诊断码中的 30 条、18 条手术码中的 18 条在结构层拦下 —— **拦下不等于产品编错码**，恰恰是 R12 / R13 存在的意义：宁可拦住让人改，也不让它原样进首页。",
+      "**与工具级口径分层**：本节是**病历级**（一份病历算一个分子）；`reports/gold-matrix.md` 的 precision / recall / 拒判率是**字段级**（一条标注算一个样本）。两者分母不同，不可互相替代或相加。",
+      "**生成集不参与**：合成语料与 `tests/stress/` 由生成器自产，拿它算正确率是自证循环，因此本节分母只用人工标注子集；合成语料只用于第 2 节的耗时与规模实测。"
+    ],
+    "supplement": {
+      "diag_codes_total": 30,
+      "diag_codes_blocked": 30,
+      "op_codes_total": 18,
+      "op_codes_blocked": 18
+    }
+  },
+  "mer_tq_alt_regime": {
+    "MER-TQ-03": {
+      "name": "主要诊断填写正确率",
+      "denominator": 24,
+      "correct": 24,
+      "rate": 1.0,
+      "annotations": 28,
+      "annotations_passed": 28,
+      "annotation_rate": 1.0,
+      "failed": []
+    },
+    "MER-TQ-04": {
+      "name": "主要诊断编码正确率",
+      "denominator": 3,
+      "correct": 3,
+      "rate": 1.0,
+      "annotations": 3,
+      "annotations_passed": 3,
+      "annotation_rate": 1.0,
+      "failed": []
+    },
+    "MER-TQ-05": {
+      "name": "主要手术填写正确率",
+      "denominator": 13,
+      "correct": 13,
+      "rate": 1.0,
+      "annotations": 15,
+      "annotations_passed": 15,
+      "annotation_rate": 1.0,
+      "failed": []
+    },
+    "MER-TQ-06": {
+      "name": "主要手术编码正确率",
+      "denominator": 1,
+      "correct": 1,
+      "rate": 1.0,
+      "annotations": 1,
+      "annotations_passed": 1,
+      "annotation_rate": 1.0,
+      "failed": []
+    },
+    "per_case": [
+      {
+        "case_id": "GOLD-CASE-01",
+        "diag_name_product": "急性化脓性阑尾炎（穿孔性）",
+        "diag_codes": [
+          "K35100"
+        ],
+        "diag_code_layer": "pass",
+        "op_name_product": "腹腔镜下阑尾切除术",
+        "op_codes": [
+          "470700"
+        ],
+        "op_code_layer": "pass",
+        "adjudication_fields": "",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-01",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "急性化脓性阑尾炎（穿孔性）",
+            "passed": true,
+            "detail": "产品取值「急性化脓性阑尾炎（穿孔性）」与标注一致"
+          },
+          {
+            "case_id": "GOLD-CASE-01",
+            "field_name": "主要手术",
+            "metric": "MER-TQ-05",
+            "expected_verdict": "filled",
+            "expected_value": "腹腔镜下阑尾切除术",
+            "passed": true,
+            "detail": "产品取值「腹腔镜下阑尾切除术」与标注一致"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-02",
+        "diag_name_product": "社区获得性肺炎（重症）",
+        "diag_codes": [
+          "J18900"
+        ],
+        "diag_code_layer": "pass",
+        "op_name_product": "",
+        "op_codes": [],
+        "op_code_layer": "not_applicable",
+        "adjudication_fields": "",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-02",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "社区获得性肺炎（重症）",
+            "passed": true,
+            "detail": "产品取值「社区获得性肺炎（重症）」与标注一致"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-03",
+        "diag_name_product": "股骨颈骨折",
+        "diag_codes": [
+          "S72000"
+        ],
+        "diag_code_layer": "pass",
+        "op_name_product": "右侧人工全髋关节置换术",
+        "op_codes": [
+          "815300"
+        ],
+        "op_code_layer": "pass",
+        "adjudication_fields": "",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-03",
+            "field_name": "主要手术",
+            "metric": "MER-TQ-05",
+            "expected_verdict": "filled",
+            "expected_value": "右侧人工全髋关节置换术",
+            "passed": true,
+            "detail": "产品取值「右侧人工全髋关节置换术」与标注一致"
+          },
+          {
+            "case_id": "GOLD-CASE-03",
+            "field_name": "主要手术",
+            "metric": "MER-TQ-05",
+            "expected_verdict": "filled",
+            "expected_value": "右侧人工全髋关节置换术",
+            "passed": true,
+            "detail": "产品取值「右侧人工全髋关节置换术」与标注一致"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-04",
+        "diag_name_product": "急性 ST 段抬高型心肌梗死",
+        "diag_codes": [
+          "I21000"
+        ],
+        "diag_code_layer": "pass",
+        "op_name_product": "冠状动脉造影及经皮冠状动脉药物洗脱支架植入术",
+        "op_codes": [
+          "884100"
+        ],
+        "op_code_layer": "pass",
+        "adjudication_fields": "",
+        "annotations": []
+      },
+      {
+        "case_id": "GOLD-CASE-05",
+        "diag_name_product": "急性胆囊炎",
+        "diag_codes": [
+          "K81000"
+        ],
+        "diag_code_layer": "pass",
+        "op_name_product": "腹腔镜下胆囊切除术",
+        "op_codes": [
+          "515300"
+        ],
+        "op_code_layer": "pass",
+        "adjudication_fields": "",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-05",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "急性胆囊炎",
+            "passed": true,
+            "detail": "产品取值「急性胆囊炎」与标注一致"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-06",
+        "diag_name_product": "脑梗死",
+        "diag_codes": [
+          "I63000"
+        ],
+        "diag_code_layer": "pass",
+        "op_name_product": "",
+        "op_codes": [],
+        "op_code_layer": "not_applicable",
+        "adjudication_fields": "主要诊断",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-06",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "脑梗死",
+            "passed": true,
+            "detail": "产品取值「脑梗死」与标注一致"
+          },
+          {
+            "case_id": "GOLD-CASE-06",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "manual",
+            "expected_value": "",
+            "passed": true,
+            "detail": "产品把口径冲突交人工，未自动择一"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-07",
+        "diag_name_product": "头位顺产（剖宫产）",
+        "diag_codes": [
+          "O82000"
+        ],
+        "diag_code_layer": "pass",
+        "op_name_product": "子宫下段剖宫产术",
+        "op_codes": [
+          "741001"
+        ],
+        "op_code_layer": "pass",
+        "adjudication_fields": "",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-07",
+            "field_name": "主要手术",
+            "metric": "MER-TQ-05",
+            "expected_verdict": "filled",
+            "expected_value": "子宫下段剖宫产术",
+            "passed": true,
+            "detail": "产品取值「子宫下段剖宫产术」与标注一致"
+          },
+          {
+            "case_id": "GOLD-CASE-07",
+            "field_name": "诊断代码",
+            "metric": "MER-TQ-04",
+            "expected_verdict": "filled",
+            "expected_value": "O82000",
+            "passed": true,
+            "detail": "产品产出编码 O82000，三层校验无发现"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-08",
+        "diag_name_product": "腹股沟疝（嵌顿性）",
+        "diag_codes": [
+          "K40000"
+        ],
+        "diag_code_layer": "pass",
+        "op_name_product": "右侧腹股沟无张力疝修补术",
+        "op_codes": [
+          "534100"
+        ],
+        "op_code_layer": "pass",
+        "adjudication_fields": "",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-08",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "腹股沟疝（嵌顿性）",
+            "passed": true,
+            "detail": "产品取值「腹股沟疝（嵌顿性）」与标注一致"
+          },
+          {
+            "case_id": "GOLD-CASE-08",
+            "field_name": "主要手术",
+            "metric": "MER-TQ-05",
+            "expected_verdict": "filled",
+            "expected_value": "右侧腹股沟无张力疝修补术",
+            "passed": true,
+            "detail": "产品取值「右侧腹股沟无张力疝修补术」与标注一致"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-09",
+        "diag_name_product": "2 型糖尿病伴酮症酸中毒",
+        "diag_codes": [
+          "E1101"
+        ],
+        "diag_code_layer": "violation",
+        "op_name_product": "",
+        "op_codes": [],
+        "op_code_layer": "not_applicable",
+        "adjudication_fields": "",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-09",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "2 型糖尿病伴酮症酸中毒",
+            "passed": true,
+            "detail": "产品取值「2 型糖尿病伴酮症酸中毒」与标注一致"
+          },
+          {
+            "case_id": "GOLD-CASE-09",
+            "field_name": "诊断代码",
+            "metric": "MER-TQ-04",
+            "expected_verdict": "failed",
+            "expected_value": "",
+            "passed": true,
+            "detail": "编码 E1101 被显式拦下（structure_charset）"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-10",
+        "diag_name_product": "慢性阻塞性肺疾病伴急性加重",
+        "diag_codes": [
+          "J44100"
+        ],
+        "diag_code_layer": "pass",
+        "op_name_product": "",
+        "op_codes": [],
+        "op_code_layer": "not_applicable",
+        "adjudication_fields": "",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-10",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "慢性阻塞性肺疾病伴急性加重",
+            "passed": true,
+            "detail": "产品取值「慢性阻塞性肺疾病伴急性加重」与标注一致"
+          },
+          {
+            "case_id": "GOLD-CASE-10",
+            "field_name": "主要手术",
+            "metric": "MER-TQ-05",
+            "expected_verdict": "absent",
+            "expected_value": "",
+            "passed": true,
+            "detail": "产品终态与标注一致（absent）"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-11",
+        "diag_name_product": "前列腺增生",
+        "diag_codes": [
+          "N40000"
+        ],
+        "diag_code_layer": "pass",
+        "op_name_product": "经尿道前列腺电切术",
+        "op_codes": [
+          "596200"
+        ],
+        "op_code_layer": "pass",
+        "adjudication_fields": "",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-11",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "前列腺增生",
+            "passed": true,
+            "detail": "产品取值「前列腺增生」与标注一致"
+          },
+          {
+            "case_id": "GOLD-CASE-11",
+            "field_name": "主要手术",
+            "metric": "MER-TQ-05",
+            "expected_verdict": "filled",
+            "expected_value": "经尿道前列腺电切术",
+            "passed": true,
+            "detail": "产品取值「经尿道前列腺电切术」与标注一致"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-12",
+        "diag_name_product": "腰椎间盘突出症",
+        "diag_codes": [
+          "M51200"
+        ],
+        "diag_code_layer": "pass",
+        "op_name_product": "后路腰椎椎间盘髓核摘除术",
+        "op_codes": [
+          "805100"
+        ],
+        "op_code_layer": "pass",
+        "adjudication_fields": "",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-12",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "腰椎间盘突出症",
+            "passed": true,
+            "detail": "产品取值「腰椎间盘突出症」与标注一致"
+          },
+          {
+            "case_id": "GOLD-CASE-12",
+            "field_name": "主要手术",
+            "metric": "MER-TQ-05",
+            "expected_verdict": "filled",
+            "expected_value": "后路腰椎椎间盘髓核摘除术",
+            "passed": true,
+            "detail": "产品取值「后路腰椎椎间盘髓核摘除术」与标注一致"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-13",
+        "diag_name_product": "甲状腺结节",
+        "diag_codes": [
+          "E04000"
+        ],
+        "diag_code_layer": "pass",
+        "op_name_product": "甲状腺右侧腺叶部分切除术",
+        "op_codes": [
+          "068100"
+        ],
+        "op_code_layer": "violation",
+        "adjudication_fields": "",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-13",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "甲状腺结节",
+            "passed": true,
+            "detail": "产品取值「甲状腺结节」与标注一致"
+          },
+          {
+            "case_id": "GOLD-CASE-13",
+            "field_name": "手术代码",
+            "metric": "MER-TQ-06",
+            "expected_verdict": "manual",
+            "expected_value": "",
+            "passed": true,
+            "detail": "编码 068100 已显式标「字典未覆盖」"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-14",
+        "diag_name_product": "胃癌",
+        "diag_codes": [
+          "C16000"
+        ],
+        "diag_code_layer": "pass",
+        "op_name_product": "腹腔镜下胃癌根治术",
+        "op_codes": [
+          "435600"
+        ],
+        "op_code_layer": "pass",
+        "adjudication_fields": "主要诊断",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-14",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "胃癌",
+            "passed": true,
+            "detail": "产品取值「胃癌」与标注一致"
+          },
+          {
+            "case_id": "GOLD-CASE-14",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "manual",
+            "expected_value": "",
+            "passed": true,
+            "detail": "产品把口径冲突交人工，未自动择一"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-15",
+        "diag_name_product": "乳腺癌",
+        "diag_codes": [
+          "C50000"
+        ],
+        "diag_code_layer": "pass",
+        "op_name_product": "右乳癌改良根治术",
+        "op_codes": [
+          "854000"
+        ],
+        "op_code_layer": "pass",
+        "adjudication_fields": "",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-15",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "乳腺癌",
+            "passed": true,
+            "detail": "产品取值「乳腺癌」与标注一致"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-16",
+        "diag_name_product": "肺炎（支原体肺炎）",
+        "diag_codes": [
+          "J15200"
+        ],
+        "diag_code_layer": "pass",
+        "op_name_product": "",
+        "op_codes": [],
+        "op_code_layer": "not_applicable",
+        "adjudication_fields": "",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-16",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "肺炎（支原体肺炎）",
+            "passed": true,
+            "detail": "产品取值「肺炎（支原体肺炎）」与标注一致"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-17",
+        "diag_name_product": "急性阑尾炎",
+        "diag_codes": [
+          "K35900"
+        ],
+        "diag_code_layer": "violation",
+        "op_name_product": "腹腔镜下阑尾切除术",
+        "op_codes": [
+          "470700"
+        ],
+        "op_code_layer": "pass",
+        "adjudication_fields": "",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-17",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "急性阑尾炎",
+            "passed": true,
+            "detail": "产品取值「急性阑尾炎」与标注一致"
+          },
+          {
+            "case_id": "GOLD-CASE-17",
+            "field_name": "诊断代码",
+            "metric": "MER-TQ-04",
+            "expected_verdict": "failed",
+            "expected_value": "",
+            "passed": true,
+            "detail": "编码 K35900 被显式拦下（mapping_not_covered）"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-18",
+        "diag_name_product": "胆囊结石",
+        "diag_codes": [
+          "K80000"
+        ],
+        "diag_code_layer": "pass",
+        "op_name_product": "",
+        "op_codes": [],
+        "op_code_layer": "not_applicable",
+        "adjudication_fields": "",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-18",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "胆囊结石",
+            "passed": true,
+            "detail": "产品取值「胆囊结石」与标注一致"
+          },
+          {
+            "case_id": "GOLD-CASE-18",
+            "field_name": "主要手术",
+            "metric": "MER-TQ-05",
+            "expected_verdict": "absent",
+            "expected_value": "",
+            "passed": true,
+            "detail": "产品终态与标注一致（absent）"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-19",
+        "diag_name_product": "腰椎压缩性骨折",
+        "diag_codes": [
+          "M48500"
+        ],
+        "diag_code_layer": "pass",
+        "op_name_product": "",
+        "op_codes": [],
+        "op_code_layer": "not_applicable",
+        "adjudication_fields": "",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-19",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "腰椎压缩性骨折",
+            "passed": true,
+            "detail": "产品取值「腰椎压缩性骨折」与标注一致"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-20",
+        "diag_name_product": "上消化道出血",
+        "diag_codes": [
+          "K92200"
+        ],
+        "diag_code_layer": "pass",
+        "op_name_product": "",
+        "op_codes": [],
+        "op_code_layer": "not_applicable",
+        "adjudication_fields": "",
+        "annotations": []
+      },
+      {
+        "case_id": "GOLD-CASE-21",
+        "diag_name_product": "肾结石",
+        "diag_codes": [
+          "N20000"
+        ],
+        "diag_code_layer": "pass",
+        "op_name_product": "输尿管软镜碎石术",
+        "op_codes": [
+          "563200"
+        ],
+        "op_code_layer": "pass",
+        "adjudication_fields": "",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-21",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "肾结石",
+            "passed": true,
+            "detail": "产品取值「肾结石」与标注一致"
+          },
+          {
+            "case_id": "GOLD-CASE-21",
+            "field_name": "主要手术",
+            "metric": "MER-TQ-05",
+            "expected_verdict": "filled",
+            "expected_value": "输尿管软镜碎石术",
+            "passed": true,
+            "detail": "产品取值「输尿管软镜碎石术」与标注一致"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-22",
+        "diag_name_product": "肺部占位",
+        "diag_codes": [
+          "R91000"
+        ],
+        "diag_code_layer": "pass",
+        "op_name_product": "",
+        "op_codes": [],
+        "op_code_layer": "not_applicable",
+        "adjudication_fields": "",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-22",
+            "field_name": "主要手术",
+            "metric": "MER-TQ-05",
+            "expected_verdict": "absent",
+            "expected_value": "",
+            "passed": true,
+            "detail": "产品终态与标注一致（absent）"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-23",
+        "diag_name_product": "急性胆管炎",
+        "diag_codes": [
+          "K83000"
+        ],
+        "diag_code_layer": "indeterminate",
+        "op_name_product": "",
+        "op_codes": [],
+        "op_code_layer": "indeterminate",
+        "adjudication_fields": "",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-23",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "急性胆管炎",
+            "passed": true,
+            "detail": "产品取值「急性胆管炎」与标注一致"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-24",
+        "diag_name_product": "慢性鼻窦炎",
+        "diag_codes": [
+          "J01000"
+        ],
+        "diag_code_layer": "pass",
+        "op_name_product": "鼻内镜下鼻窦开放术及鼻息肉切除术",
+        "op_codes": [
+          "896500"
+        ],
+        "op_code_layer": "pass",
+        "adjudication_fields": "",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-24",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "慢性鼻窦炎",
+            "passed": true,
+            "detail": "产品取值「慢性鼻窦炎」与标注一致"
+          },
+          {
+            "case_id": "GOLD-CASE-24",
+            "field_name": "主要手术",
+            "metric": "MER-TQ-05",
+            "expected_verdict": "filled",
+            "expected_value": "鼻内镜下鼻窦开放术及鼻息肉切除术",
+            "passed": true,
+            "detail": "产品取值「鼻内镜下鼻窦开放术及鼻息肉切除术」与标注一致"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-25",
+        "diag_name_product": "包皮过长",
+        "diag_codes": [
+          "N48000"
+        ],
+        "diag_code_layer": "pass",
+        "op_name_product": "包皮环切术",
+        "op_codes": [
+          "885700"
+        ],
+        "op_code_layer": "pass",
+        "adjudication_fields": "",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-25",
+            "field_name": "主要手术",
+            "metric": "MER-TQ-05",
+            "expected_verdict": "filled",
+            "expected_value": "包皮环切术",
+            "passed": true,
+            "detail": "产品取值「包皮环切术」与标注一致"
+          },
+          {
+            "case_id": "GOLD-CASE-25",
+            "field_name": "主要手术",
+            "metric": "MER-TQ-05",
+            "expected_verdict": "filled",
+            "expected_value": "包皮环切术",
+            "passed": true,
+            "detail": "产品取值「包皮环切术」与标注一致"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-26",
+        "diag_name_product": "结肠恶性肿瘤",
+        "diag_codes": [
+          "C18000"
+        ],
+        "diag_code_layer": "pass",
+        "op_name_product": "腹腔镜下乙状结肠癌根治术",
+        "op_codes": [
+          "457300"
+        ],
+        "op_code_layer": "pass",
+        "adjudication_fields": "主要诊断",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-26",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "结肠恶性肿瘤",
+            "passed": true,
+            "detail": "产品取值「结肠恶性肿瘤」与标注一致"
+          },
+          {
+            "case_id": "GOLD-CASE-26",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "manual",
+            "expected_value": "",
+            "passed": true,
+            "detail": "产品把口径冲突交人工，未自动择一"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-27",
+        "diag_name_product": "肾结石",
+        "diag_codes": [
+          "N20000"
+        ],
+        "diag_code_layer": "pass",
+        "op_name_product": "",
+        "op_codes": [],
+        "op_code_layer": "not_applicable",
+        "adjudication_fields": "主要诊断",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-27",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "manual",
+            "expected_value": "",
+            "passed": true,
+            "detail": "产品把口径冲突交人工，未自动择一"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-28",
+        "diag_name_product": "周围型肺癌",
+        "diag_codes": [
+          "C34300"
+        ],
+        "diag_code_layer": "pass",
+        "op_name_product": "右肺上叶切除术",
+        "op_codes": [
+          "324100"
+        ],
+        "op_code_layer": "pass",
+        "adjudication_fields": "",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-28",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "周围型肺癌",
+            "passed": true,
+            "detail": "产品取值「周围型肺癌」与标注一致"
+          },
+          {
+            "case_id": "GOLD-CASE-28",
+            "field_name": "主要手术",
+            "metric": "MER-TQ-05",
+            "expected_verdict": "filled",
+            "expected_value": "右肺上叶切除术",
+            "passed": true,
+            "detail": "产品取值「右肺上叶切除术」与标注一致"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-29",
+        "diag_name_product": "创伤性硬膜下血肿",
+        "diag_codes": [
+          "S06000"
+        ],
+        "diag_code_layer": "pass",
+        "op_name_product": "右侧开颅血肿清除术",
+        "op_codes": [
+          "011100"
+        ],
+        "op_code_layer": "pass",
+        "adjudication_fields": "主要诊断、其他诊断",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-29",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "创伤性硬膜下血肿",
+            "passed": true,
+            "detail": "产品取值「创伤性硬膜下血肿」与标注一致"
+          }
+        ]
+      },
+      {
+        "case_id": "GOLD-CASE-30",
+        "diag_name_product": "脓毒症",
+        "diag_codes": [
+          "A41900"
+        ],
+        "diag_code_layer": "pass",
+        "op_name_product": "",
+        "op_codes": [],
+        "op_code_layer": "not_applicable",
+        "adjudication_fields": "",
+        "annotations": [
+          {
+            "case_id": "GOLD-CASE-30",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "脓毒症",
+            "passed": true,
+            "detail": "产品取值「脓毒症」与标注一致"
+          },
+          {
+            "case_id": "GOLD-CASE-30",
+            "field_name": "主要诊断",
+            "metric": "MER-TQ-03",
+            "expected_verdict": "filled",
+            "expected_value": "脓毒症",
+            "passed": true,
+            "detail": "产品取值「脓毒症」与标注一致"
+          }
+        ]
+      }
+    ],
+    "notes": [],
+    "supplement": {
+      "diag_codes_total": 30,
+      "diag_codes_blocked": 3,
+      "op_codes_total": 18,
+      "op_codes_blocked": 1
+    }
+  },
+  "conclusions": [
+    "**耗时**：产品机器侧整份中位数 3.0ms（350 份实测），占人工基线下限（40.0 分钟）的 0.0001%；单栏确认中位数 37µs。省掉的是翻找与誊抄，判断仍由编码员做。",
+    "**病历级**（分母 = 有独立人工标注的病历份数）：MER-TQ-03 主要诊断填写正确率 100.0%（24/24 例）、MER-TQ-04 主要诊断编码正确率 66.7%（2/3 例）、MER-TQ-05 主要手术填写正确率 100.0%（13/13 例）、MER-TQ-06 主要手术编码正确率 0%（0/1 例）。",
+    "**功能缺口**：同机制族开源核对器读的是已填好的首页导出表，且明写不联网、不调模型、不写盘；本产品多出「从多份文书取材」「字段级出处」「写回提交」三段 —— 这三段正是它们不做的事。"
+  ],
+  "limitations": [
+    "**耗时里没有人的时间**：本轮无人工被试，编码员读原文句并下判断的耗时未测；40–60 分钟/份是文档口径的基线，不是本轮实测值。院内复测协议：选同一批 10 份病历包，2 名编码员分别手工填与用本产品逐条确认，各计 3 轮，取中位数，再按同一口径比。",
+    "**样本量与代表性**：30 例人工标注子集是脱敏教学样例，不代表任一家医院的真实水平；合成语料 320 份只用于规模与鲁棒性，不参与正确率统计。",
+    "**编码正确率受字典表限制**：本轮字典表是样例快照，接院内真实字典表（`CF_ICD_DICTIONARY`）后，字典映射层的结论会变，MER-TQ-04 / -06 须重算。",
+    "**金标准语料的编码形态**：语料里的编码是医保版 6 位写法，与病案首页的临床版写法不一致；本轮据此报「守门拦截率」，而非把拦截算成产品编错。"
+  ],
+  "human_baseline_seconds": {
+    "low": 2400,
+    "high": 3600
+  },
+  "corpus_provenance": {
+    "source": "existing",
+    "count": 320
+  }
+}

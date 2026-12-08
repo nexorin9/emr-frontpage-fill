@@ -1,0 +1,15 @@
+{
+  "schema": "frontpage-fill/icd-dictionary/1",
+  "note": "随包样例快照：只收录本项目脱敏样例病历包（tests/fixtures/case_pack_demo）里出现的 3 个编码，用来让样例跑得通。它不是官方全量库，也不冒充全量库 —— 正式使用必须把 CF_ICD_DICTIONARY 指向本院《疾病分类与代码》临床版字典表（ICD-10 + ICD-9-CM-3）。全量编码库在 code.nhsa.gov.cn 动态维护、无静态全量下载，见 domain/dictionaries/医保编码规则_ICD与药品.md §5。",
+  "icd_version": "临床版 2026",
+  "edition": "临床版",
+  "valid_from": "2026-01-01",
+  "valid_until": "2027-12-31",
+  "icd10": {
+    "K35.9": "急性化脓性阑尾炎（穿孔性）",
+    "I10.05": "高血压 3 级（极高危）"
+  },
+  "icd9cm3": {
+    "47.07": "腹腔镜下阑尾切除术"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "schema": "frontpage-fill/icd-business-rules/1",
+  "meta": {
+    "table_version": "2026-12",
+    "basis": "domain/dictionaries/医保编码规则_ICD与药品.md §5 应用要点（第三层业务校验：性别与诊断匹配、年龄限定、诊断与操作匹配），医保发〔2019〕55号附件",
+    "note": "业务校验第三层的落地口径表，可按院区更新（环境变量 CF_ICD_BUSINESS_RULES 指向本院表）。每条条目自带 basis 与 basis_kind：basis_kind=明文 的条目命中即拦提交，basis_kind=经验推断 的条目只进待确认清单（只提示、不拦）。匹配以诊断名称为主：官方案例集给出的就是名称口径（qc-007「子宫肌瘤」、drg_mdc_cases「急性阑尾炎 + 腹腔镜下阑尾切除术」），语料未收录编码明细表，因此 code_prefix 一律留空，院区自定义表可自行补。"
+  },
+  "sex_restricted": [
+    {
+      "id": "sex-001",
+      "name_includes": "子宫肌瘤",
+      "code_prefix": "",
+      "required_sex": "女",
+      "basis_kind": "明文",
+      "basis": {
+        "source_file": "domain/cases/settlement_qc_cases.json",
+        "clause": "qc-007",
+        "quote": "患者性别 男 + 诊断 子宫肌瘤 → 不通过：生殖系统诊断按性别分流，男性出现女性专属诊断不符",
+        "doc_number": "—（案例集依据栏：CHS-DRG MDC 性别分流规则 + 编码业务校验三层 §5-3）",
+        "quote_kind": "原文摘录"
+      },
+      "note": "生殖系统诊断按性别差异分入 MDCN（女性生殖系统）或 MDCM（男性生殖系统）；依据 domain/groupers/CHS-DRG分组逻辑.md §3 备注"
+    }
+  ],
+  "age_restricted": [
+    {
+      "id": "age-001",
+      "name_includes": "新生儿",
+      "code_prefix": "",
+      "min_age_days": null,
+      "max_age_days": 29,
+      "basis_kind": "明文",
+      "basis": {
+        "source_file": "domain/groupers/CHS-DRG分组逻辑.md",
+        "clause": "§2 先期分组（Pre-MDC）",
+        "quote": "年龄 < 29 天 → MDCP",
+        "doc_number": "医保办发〔2019〕36号",
+        "quote_kind": "原文摘录"
+      },
+      "note": "围产期 / 新生儿诊断要求年龄 < 29 天；官方案例见 domain/cases/drg_mdc_cases.json（新生儿肺炎 年龄 0 天 → MDCP 先期分组）"
+    }
+  ],
+  "operation_pairs": [
+    {
+      "id": "op-001",
+      "diagnosis_name_includes": "阑尾炎",
+      "diagnosis_code_prefix": "",
+      "operation_name_includes": "阑尾切除",
+      "operation_code_prefix": "",
+      "basis_kind": "明文",
+      "basis": {
+        "source_file": "domain/cases/drg_mdc_cases.json",
+        "clause": "主诊断 急性阑尾炎 + 主要操作 腹腔镜下阑尾切除术",
+        "quote": "急性阑尾炎 + 腹腔镜下阑尾切除术 → MDCG 消化系统疾病及功能障碍（外科）",
+        "doc_number": "医保办发〔2019〕36号",
+        "quote_kind": "原文摘录"
+      },
+      "note": "依据 domain/groupers/CHS-DRG分组逻辑.md §5：主要操作与主要诊断不匹配列为高编码风险点。本条只在主诊断与主手术**都取到**时判定；主诊断要求手术但本次无手术编码时不触发（是否属于漏填手术由必填栏集合规则与质控岗把关）"
+    }
+  ]
+}

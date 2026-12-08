@@ -1,0 +1,88 @@
+{
+  "version": "2026-03",
+  "campus": "默认院区",
+  "views": [
+    {
+      "name": "住院登记",
+      "view": "V_HIS_ADMISSION",
+      "key_column": "住院号",
+      "required": ["住院号", "入院时间", "出院时间"],
+      "optional": ["病案号", "性别", "年龄", "科室"],
+      "columns": {
+        "住院号": "住院号",
+        "病案号": "病案号",
+        "入院时间": "入院时间",
+        "出院时间": "出院时间",
+        "性别": "性别",
+        "年龄": "年龄",
+        "科室": "科室"
+      }
+    },
+    {
+      "name": "出院诊断",
+      "view": "V_HIS_DIAGNOSIS",
+      "key_column": "住院号",
+      "required": ["诊断类型", "诊断名称"],
+      "optional": ["诊断代码", "入院病情"],
+      "columns": {
+        "住院号": "住院号",
+        "诊断类型": "诊断类型",
+        "诊断名称": "诊断名称",
+        "诊断代码": "诊断代码",
+        "入院病情": "入院病情"
+      }
+    },
+    {
+      "name": "手术操作",
+      "view": "V_HIS_OPERATION",
+      "key_column": "住院号",
+      "required": ["手术名称"],
+      "optional": ["手术代码", "手术日期", "主要标识", "麻醉方式"],
+      "columns": {
+        "住院号": "住院号",
+        "手术名称": "手术名称",
+        "手术代码": "手术代码",
+        "手术日期": "手术日期",
+        "主要标识": "主要标识",
+        "麻醉方式": "麻醉方式"
+      }
+    },
+    {
+      "name": "医嘱执行",
+      "view": "V_HIS_ORDER_EXEC",
+      "key_column": "住院号",
+      "required": ["医嘱内容"],
+      "optional": [
+        "医嘱类别",
+        "执行时间",
+        "执行状态",
+        "主要标识",
+        "麻醉方式",
+        "手术名称",
+        "手术代码",
+        "手术日期"
+      ],
+      "columns": {
+        "住院号": "住院号",
+        "医嘱内容": "医嘱内容",
+        "医嘱类别": "医嘱类别",
+        "执行时间": "执行时间",
+        "执行状态": "执行状态",
+        "主要标识": "主要标识",
+        "麻醉方式": "麻醉方式",
+        "手术名称": "手术名称",
+        "手术代码": "手术代码",
+        "手术日期": "手术日期"
+      }
+    }
+  ],
+  "aliases": {},
+  "report_fields": {
+    "exam_no": ["exam_no", "examNo", "report_no"],
+    "report_time": ["report_time", "reportTime", "report_date"],
+    "report_text": ["report_text", "reportText", "content"],
+    "status": ["status"],
+    "error_code": ["error_code", "errorCode"],
+    "error_message": ["error_message", "errorMessage", "message"]
+  }
+}
